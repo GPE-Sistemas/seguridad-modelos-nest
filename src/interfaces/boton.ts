@@ -1,5 +1,13 @@
 import { TipoDePunto } from './puntos';
 
+/**
+ * Qué hace la sirena más cercana cuando un botón de alerta tiene `sirena: true`.
+ * - Panico: reflector + sonido (comportamiento histórico).
+ * - Reflector: solo enciende el reflector.
+ * - Sirena: solo hace sonar la sirena.
+ */
+export type AccionSirenaBoton = 'Panico' | 'Reflector' | 'Sirena';
+
 export interface ICrearTrackeoInput {
   tiempoMinutos?: number;
   intervaloSegundos?: number;
@@ -92,6 +100,10 @@ export interface IBoton {
   envioEmail?: IEnvioEmail;
   editable?: boolean;
   sirena?: boolean;
+  /**
+   * Solo si `sirena` es true. Sin valor = 'Panico' (botones anteriores al campo).
+   */
+  accionSirena?: AccionSirenaBoton;
   link?: string;
   // True puede mandar alertas fuera de su zona.
   global?: boolean;
