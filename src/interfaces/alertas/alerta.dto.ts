@@ -47,6 +47,7 @@ export interface ICrearAlerta {
   tipoDelegacion?: TipoDelegacion;
   entidadExterna?: string;
   creadoPorMonitoreo?: boolean;
+  origen?: OrigenAlerta;
 
   //
   tipo?: 'Emergencia' | 'Evento';
@@ -56,6 +57,24 @@ export interface ICrearAlerta {
 }
 
 export type TipoDelegacion = 'normal' | 'visibilidad-compartida' | 'externa';
+
+/**
+ * Por dónde se generó la alerta. Lo completa el servicio que la crea; las
+ * alertas anteriores al campo no lo tienen.
+ * - app: el vecino apretó un botón en la app del teléfono (boton-nest).
+ * - boton-ble: botón de pánico Bluetooth (NAC32 o luminaria SSL-06).
+ * - control-rf: control remoto RF escuchado por una sirena.
+ * - boton-sirena: botón de llamada de la propia sirena (NAC32), sin vecino.
+ * - monitoreo: la cargó un operador desde monitoreo.
+ * - integracion: evento externo de un integrador (apikey).
+ */
+export type OrigenAlerta =
+  | 'app'
+  | 'boton-ble'
+  | 'control-rf'
+  | 'boton-sirena'
+  | 'monitoreo'
+  | 'integracion';
 
 export interface ICrearAlertaMonitoreo {
   counter?: number;
