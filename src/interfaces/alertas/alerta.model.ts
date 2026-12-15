@@ -1,4 +1,5 @@
 import { Estados } from './alerta-estado.dto';
+import { OrigenAlerta } from './alerta.dto';
 import { ICategoria } from '../categoria';
 import { ICentroMonitoreo } from '../centro-monitoreo/schema';
 import { ICoordenadas } from '../../auxiliares/coordenadas';
@@ -45,6 +46,8 @@ export interface IAlerta {
   tiempoRespuesta?: number;
   tiempoResolucion?: number;
   creadoPorMonitoreo?: boolean; // Indica si la alerta fue creada por un centro de monitoreo default false
+  /** Por dónde se generó (app, botón BLE, control RF...). Ver OrigenAlerta. */
+  origen?: OrigenAlerta;
   //
   idBoton?: string;
   idCategoria?: string;
