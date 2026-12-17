@@ -75,9 +75,10 @@ Antes de zod no importaban (eran sólo tipos). Ahora un ciclo deja un schema
 
 ### 4. `go/esquema`
 
-Es una copia del paquete de `gestion-modelos` con dos agregados que ese bundle no
-necesitaba: los *boolean schemas* de las tuplas (`[lng, lat]` de los geojson)
-y `type` como array en las uniones de primitivos (`boolean | null`). No valida
+Es una copia del paquete de `gestion-modelos` con agregados que ese bundle no
+necesitaba: los *boolean schemas* de las tuplas (`[lng, lat]` de los geojson),
+`type` como array en las uniones de primitivos y el casteo de un nullable
+(`anyOf: [boolean, null]` → boolean, `tipoNoNulo`). No valida
 bodies ni genera structs, igual que el original. Cuando exista el motor común
 (GPE-282), este paquete debería pasar a ser el compartido. Mientras tanto, un
 arreglo en uno se replica en el otro.

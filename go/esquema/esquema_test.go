@@ -70,9 +70,10 @@ func TestFieldTypesCasteaLosTiposDeLaAnotacion(t *testing.T) {
 		// El setter gana sobre el tipo: Mongoose lo aplica también al castear.
 		{"sirenas", "chipId", Lowercase},
 		{"usuarios", "usuario", Lowercase},
-		// `boolean | null`: zod emite type ["boolean","null"] y se castea
-		// como boolean (bundle_json.go, tipoJSON).
 		{"usuarios", "sexo", Bool},
+		// `boolean | null`: zod emite anyOf [boolean, null] y Mongoose lo
+		// castea como boolean (construir.go, tipoNoNulo).
+		{"vecinos", "sexo", Bool},
 	}
 	for _, c := range casos {
 		m, ok := r.PorColeccion(c.coleccion)
