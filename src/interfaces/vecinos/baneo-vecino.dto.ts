@@ -1,12 +1,15 @@
-export interface ICrearBaneoVecino {
-  desde?: string;
-  hasta: string;
+import { z } from 'zod';
+export const CrearBaneoVecinoSchema = z.object({
+  desde: z.string().optional(),
+  hasta: z.string(),
+
   /**
    * @deprecated se usa idConfigVecino
    */
-  idVecino?: string;
-  idConfigVecino?: string;
-  idCliente?: string;
-  tipo: string; // 'sirenas' | 'control' | 'alertas'
-  idUsuario?: string;
-}
+  idVecino: z.string().optional(),
+  idConfigVecino: z.string().optional(),
+  idCliente: z.string().optional(),
+  tipo: z.string(), // 'sirenas' | 'control' | 'alertas'
+  idUsuario: z.string().optional(),
+});
+export type ICrearBaneoVecino = z.infer<typeof CrearBaneoVecinoSchema>;

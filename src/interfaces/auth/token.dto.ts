@@ -1,13 +1,16 @@
-import { ICrearClientInput } from "./client.dto";
-import { ITokenUser } from "./token-user";
+import { z } from 'zod';
+import { CrearClientInputSchema } from './client.dto';
+import { TokenUserSchema } from './token-user';
 
-export interface ICrearTokenInput {
-  accessToken: string;
-  accessTokenExpiresAt?: string;
-  refreshToken?: string;
-  refreshTokenExpiresAt?: string;
-  scope?: string | string[];
-  client: ICrearClientInput;
+export const CrearTokenInputSchema = z.object({
+  accessToken: z.string(),
+  accessTokenExpiresAt: z.string().optional(),
+  refreshToken: z.string().optional(),
+  refreshTokenExpiresAt: z.string().optional(),
+  scope: z.union([z.string(), z.array(z.string())]).optional(),
+  client: CrearClientInputSchema,
+
   /** Ver `ITokenUser`. Para vecinos usar la forma `ITokenUserVecino` (nunca el documento completo). */
-  user: ITokenUser;
-}
+  user: TokenUserSchema,
+});
+export type ICrearTokenInput = z.infer<typeof CrearTokenInputSchema>;

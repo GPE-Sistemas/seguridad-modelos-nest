@@ -1,26 +1,32 @@
-import { IConfigContacto } from './config';
+import { z } from 'zod';
+import { ConfigContactoSchema } from './config';
 
-export interface IUpdateContacto {
+export const UpdateContactoSchema = z.object({
   /**
    * @deprecated usar `idConfigVecino` (`_id` del ConfigVecino dueño del contacto). Id de la colección vecinos.
    */
-  idVecino?: string; // VOS
-  idConfigVecino?: string;
+  idVecino: z.string().optional(), // VOS
+  idConfigVecino: z.string().optional(),
+
   /**
    * @deprecated usar `idConfigVecinoContacto` (`_id` del ConfigVecino del contacto). Id de la colección vecinos.
    */
-  idContacto?: string; // EL OTRO
-  idConfigVecinoContacto?: string;
-  idCliente?: string;
-  aprobado?: boolean;
+  idContacto: z.string().optional(), // EL OTRO
+  idConfigVecinoContacto: z.string().optional(),
+  idCliente: z.string().optional(),
+  aprobado: z.boolean().optional(),
+
   // Datos del Contacto
-  nombre?: string;
-  nombreParaMostrar?: string;
-  telefono?: string;
+  nombre: z.string().optional(),
+  nombreParaMostrar: z.string().optional(),
+  telefono: z.string().optional(),
+
   // Datos del Vecino
-  nombreVecino?: string;
-  nombreParaMostrarVecino?: string;
-  telefonoVecino?: string;
+  nombreVecino: z.string().optional(),
+  nombreParaMostrarVecino: z.string().optional(),
+  telefonoVecino: z.string().optional(),
+
   //Configs
-  configs?: IConfigContacto;
-}
+  configs: ConfigContactoSchema.optional(),
+});
+export type IUpdateContacto = z.infer<typeof UpdateContactoSchema>;

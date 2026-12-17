@@ -1,3 +1,4 @@
+import { z } from 'zod';
 import { IBarrio } from '../barrio';
 import { ICliente } from '../cliente';
 import { IListaDifusion } from '../lista-difusion';
@@ -20,6 +21,134 @@ import { IUsuario } from '../usuario';
  *   `idUsuario` del header), pero deja **una auditoría por destinatario** y nunca ve el
  *   criterio: para cuando llega ahí, el envío ya se resolvió a un `idVecino` concreto.
  */
+export const EnvioNotificacionSchema = z
+  .object({
+    _id: z.string().optional().meta({ 'x-bson': 'objectId' }),
+    idCliente: z
+      .string()
+      .optional()
+      .meta({ 'x-bson': 'objectId', 'x-ref': 'ClienteSchema' }),
+    fecha: z.string().optional(),
+
+    /** Quién lo mandó. Los envíos manuales siempre salen de un usuario de monitoreo. */
+    idUsuario: z
+      .string()
+      .optional()
+      .meta({ 'x-bson': 'objectId', 'x-ref': 'UsuarioSchema' }),
+    titulo: z.string().optional(),
+    mensaje: z.string().optional(),
+
+    // ─── A quiénes ────────────────────────────────────────────────────────────────
+
+    /** Espeja `ISendNotificacion.enviarA`. */
+    enviarA: z
+      .union([
+        z.literal('Todos'),
+        z.literal('Vecinos'),
+        z.literal('Localidades'),
+        z.literal('Barrios'),
+        z.literal('Listas'),
+        z.string(),
+      ])
+      .optional(),
+    idsListasDifusion: z
+      .array(z.string())
+      .optional()
+      .meta({ 'x-bson': 'objectId', 'x-ref': 'ListaDifusionSchema' }),
+    idsLocalidades: z
+      .array(z.string())
+      .optional()
+      .meta({ 'x-bson': 'objectId', 'x-ref': 'LocalidadSchema' }),
+    idsBarrios: z
+      .array(z.string())
+      .optional()
+      .meta({ 'x-bson': 'objectId', 'x-ref': 'BarrioSchema' }),
+
+    /**
+     * @deprecated usar `idsConfigVecinos`. Ids de la colección vecinos (no de configvecino),
+     * igual que `ISendNotificacion.idsVecinos`; se conservan por compatibilidad hasta la fase C.
+     */
+    idsVecinos: z
+      .array(z.string())
+      .optional()
+      .meta({ 'x-bson': 'objectId', 'x-ref': 'VecinoSchema' }),
+
+    /** `_id` de los ConfigVecino destinatarios, igual que `ISendNotificacion.idsConfigVecinos`. */
+    idsConfigVecinos: z
+      .array(z.string())
+      .optional()
+      .meta({ 'x-bson': 'objectId', 'x-ref': 'ConfigVecinoSchema' }),
+
+    /**
+     * A cuántos vecinos se resolvió el criterio **en el momento del envío**.
+     *
+     * Es un snapshot, no una garantía de entrega: no dice cuántos tenían `tokenPush` ni cuántos
+     * aceptó FCM. Guardarlo igual importa porque los criterios geográficos cambian con el tiempo
+     * — la misma lista, dentro de un mes, resuelve a otra gente.
+     */
+    cantidadDestinatarios: z.number().optional(),
+
+    // ─── Virtuals ─────────────────────────────────────────────────────────────────
+    cliente: z
+      .custom<ICliente>()
+      .optional()
+      .meta({
+        'x-populate': {
+          ref: 'ClienteSchema',
+          localField: 'idCliente',
+          foreignField: '_id',
+          justOne: true,
+        },
+      }),
+    usuario: z
+      .custom<IUsuario>()
+      .optional()
+      .meta({
+        'x-populate': {
+          ref: 'UsuarioSchema',
+          localField: 'idUsuario',
+          foreignField: '_id',
+          justOne: true,
+        },
+      }),
+    listasDifusion: z
+      .array(z.custom<IListaDifusion>())
+      .optional()
+      .meta({
+        'x-populate': {
+          ref: 'ListaDifusionSchema',
+          localField: 'idsListasDifusion',
+          foreignField: '_id',
+          justOne: false,
+        },
+      }),
+    localidades: z
+      .array(z.custom<ILocalidad>())
+      .optional()
+      .meta({
+        'x-populate': {
+          ref: 'LocalidadSchema',
+          localField: 'idsLocalidades',
+          foreignField: '_id',
+          justOne: false,
+        },
+      }),
+    barrios: z
+      .array(z.custom<IBarrio>())
+      .optional()
+      .meta({
+        'x-populate': {
+          ref: 'BarrioSchema',
+          localField: 'idsBarrios',
+          foreignField: '_id',
+          justOne: false,
+        },
+      }),
+  })
+  .meta({ 'x-collection': 'envionotificacions' });
+
+// Entidad: tipo escrito a mano, con la misma forma que el schema (ver
+// CLAUDE.md §2). `npm run check:paridad` verifica que coincidan.
 export interface IEnvioNotificacion {
   _id?: string;
   idCliente?: string;
@@ -66,13 +195,15 @@ export interface IEnvioNotificacion {
   barrios?: IBarrio[];
 }
 
-type OmitirCreate =
-  | '_id'
-  | 'cliente'
-  | 'usuario'
-  | 'listasDifusion'
-  | 'localidades'
-  | 'barrios';
-
-export interface ICreateEnvioNotificacion
-  extends Omit<Partial<IEnvioNotificacion>, OmitirCreate> {}
+export const CreateEnvioNotificacionSchema =
+  EnvioNotificacionSchema.partial().omit({
+    _id: true,
+    usuario: true,
+    cliente: true,
+    listasDifusion: true,
+    localidades: true,
+    barrios: true,
+  });
+export type ICreateEnvioNotificacion = z.infer<
+  typeof CreateEnvioNotificacionSchema
+>;

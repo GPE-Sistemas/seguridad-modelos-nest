@@ -1,3 +1,4 @@
+import { z } from 'zod';
 /**
  * Recap anual de un usuario de monitoreo ("Wrapped"): lo que hizo en el año, sacado de los
  * registros que ya guardan quién hizo cada cosa (estados de alertas, mensajes, perifoneos,
@@ -8,96 +9,124 @@
  */
 
 /** Cantidad por clave (estado, mes, tipo...) */
-export interface IRecapCantidad {
-  clave: string;
-  cantidad: number;
-}
+export const RecapCantidadSchema = z.object({
+  clave: z.string(),
+  cantidad: z.number(),
+});
+export type IRecapCantidad = z.infer<typeof RecapCantidadSchema>;
 
-export interface IRecapCategoria {
-  idCategoria?: string;
-  nombre: string;
-  color?: string;
-  cantidad: number;
-}
+export const RecapCategoriaSchema = z.object({
+  idCategoria: z.string().optional(),
+  nombre: z.string(),
+  color: z.string().optional(),
+  cantidad: z.number(),
+});
+export type IRecapCategoria = z.infer<typeof RecapCategoriaSchema>;
 
-export interface IRecapAlertas {
+export const RecapAlertasSchema = z.object({
   /** Alertas distintas en las que hizo algún cambio de estado */
-  atendidas: number;
+  atendidas: z.number(),
+
   /** Cambios de estado que hizo (todas las acciones sobre alertas) */
-  acciones: number;
+  acciones: z.number(),
+
   /** Cambios de estado por estado ("Finalizada", "Derivada", "Devuelta"...) */
-  porEstado: IRecapCantidad[];
+  porEstado: z.array(RecapCantidadSchema),
+
   /** Alertas atendidas por mes: clave "01".."12" */
-  porMes: IRecapCantidad[];
+  porMes: z.array(RecapCantidadSchema),
+
   /** Acciones por hora del día: clave "00".."23" */
-  porHora: IRecapCantidad[];
+  porHora: z.array(RecapCantidadSchema),
+
   /** Día con más alertas atendidas (clave "YYYY-MM-DD") */
-  diaPico?: IRecapCantidad;
+  diaPico: RecapCantidadSchema.optional(),
+
   /** Las categorías de las alertas que más atendió */
-  topCategorias: IRecapCategoria[];
+  topCategorias: z.array(RecapCategoriaSchema),
+
   /** Cambios de estado con nota escrita */
-  notas: number;
+  notas: z.number(),
+
   /** Alertas en las que fue el primero en responder */
-  primerasRespuestas: number;
+  primerasRespuestas: z.number(),
+
   /** Tiempo de respuesta en esas alertas (ms) */
-  tiempoRespuestaPromedioMs?: number;
-  tiempoRespuestaMedianaMs?: number;
+  tiempoRespuestaPromedioMs: z.number().optional(),
+  tiempoRespuestaMedianaMs: z.number().optional(),
+
   /**
    * Puesto por alertas atendidas entre los usuarios del cliente que atendieron alguna en el
    * año (1 = el que más)
    */
-  puesto?: number;
+  puesto: z.number().optional(),
+
   /** Usuarios del cliente que atendieron alguna alerta en el año */
-  usuariosConAlertas?: number;
-}
+  usuariosConAlertas: z.number().optional(),
+});
+export type IRecapAlertas = z.infer<typeof RecapAlertasSchema>;
 
-export interface IRecapMensajes {
+export const RecapMensajesSchema = z.object({
   /** Mensajes de chat que mandó a vecinos */
-  enviados: number;
+  enviados: z.number(),
+
   /** Alertas distintas en las que chateó */
-  alertas: number;
+  alertas: z.number(),
+
   /** Mensajes de vecinos que leyó primero */
-  leidos: number;
-}
+  leidos: z.number(),
+});
+export type IRecapMensajes = z.infer<typeof RecapMensajesSchema>;
 
-export interface IRecapSirenas {
+export const RecapSirenasSchema = z.object({
   /** Perifoneos que mandó (grabados, en vivo, re-envíos) */
-  perifoneos: number;
-  perifoneosPorTipo: IRecapCantidad[];
+  perifoneos: z.number(),
+  perifoneosPorTipo: z.array(RecapCantidadSchema),
+
   /** Suma de la duración de sus perifoneos (ms) */
-  duracionPerifoneoMs: number;
+  duracionPerifoneoMs: z.number(),
+
   /** Sirenas alcanzadas, sumando todos sus perifoneos */
-  destinosPerifoneo: number;
+  destinosPerifoneo: z.number(),
+
   /** Sirenas o reflectores que encendió */
-  activaciones: number;
-  activacionesPorTipo: IRecapCantidad[];
-}
+  activaciones: z.number(),
+  activacionesPorTipo: z.array(RecapCantidadSchema),
+});
+export type IRecapSirenas = z.infer<typeof RecapSirenasSchema>;
 
-export interface IRecapNotificaciones {
+export const RecapNotificacionesSchema = z.object({
   /** Envíos de notificaciones push */
-  envios: number;
+  envios: z.number(),
+
   /** Destinatarios, sumando todos los envíos */
-  destinatarios: number;
-}
+  destinatarios: z.number(),
+});
+export type IRecapNotificaciones = z.infer<typeof RecapNotificacionesSchema>;
 
-export interface IRecapUsuario {
-  idUsuario: string;
+export const RecapUsuarioSchema = z.object({
+  idUsuario: z.string(),
+
   /** Nombre y usuario (login), para el título */
-  nombre?: string;
-  usuario?: string;
-  anio: number;
-  /** Zona horaria con la que se agrupó por mes, día y hora */
-  timezone: string;
-  alertas: IRecapAlertas;
-  mensajes: IRecapMensajes;
-  sirenas: IRecapSirenas;
-  notificaciones: IRecapNotificaciones;
-}
+  nombre: z.string().optional(),
+  usuario: z.string().optional(),
+  anio: z.number(),
 
-export interface IQueryRecapUsuario {
-  idUsuario: string;
-  idCliente: string;
-  anio: number | string;
+  /** Zona horaria con la que se agrupó por mes, día y hora */
+  timezone: z.string(),
+  alertas: RecapAlertasSchema,
+  mensajes: RecapMensajesSchema,
+  sirenas: RecapSirenasSchema,
+  notificaciones: RecapNotificacionesSchema,
+});
+export type IRecapUsuario = z.infer<typeof RecapUsuarioSchema>;
+
+export const QueryRecapUsuarioSchema = z.object({
+  idUsuario: z.string(),
+  idCliente: z.string(),
+  anio: z.union([z.number(), z.string()]),
+
   /** Por defecto -03:00 */
-  timezone?: string;
-}
+  timezone: z.string().optional(),
+});
+export type IQueryRecapUsuario = z.infer<typeof QueryRecapUsuarioSchema>;

@@ -1,14 +1,18 @@
-import { HwSirena } from './firmware-sirena.model';
+import { z } from 'zod';
+import { HwSirenaSchema } from './firmware-sirena.model';
 
-export interface INuevoFirmwareSirena {
-  version: string;
-  file: File;
+export const NuevoFirmwareSirenaSchema = z.object({
+  version: z.string(),
+  file: z.custom<File>(),
+
   /** Sin dato = v1 */
-  hw?: HwSirena;
-}
+  hw: HwSirenaSchema.optional(),
+});
+export type INuevoFirmwareSirena = z.infer<typeof NuevoFirmwareSirenaSchema>;
 
-export interface ICrearFirmwareSirena {
-  version: string;
-  url: string;
-  hw?: HwSirena;
-}
+export const CrearFirmwareSirenaSchema = z.object({
+  version: z.string(),
+  url: z.string(),
+  hw: HwSirenaSchema.optional(),
+});
+export type ICrearFirmwareSirena = z.infer<typeof CrearFirmwareSirenaSchema>;

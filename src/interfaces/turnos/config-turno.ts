@@ -1,16 +1,68 @@
+import { z } from 'zod';
 import { ICliente } from '../cliente';
 import { IUsuario } from '../usuario';
 
-export type TipoTurno = 'Hospital' | 'Municipal' | 'Automotor';
+export const TipoTurnoSchema = z.enum(['Hospital', 'Municipal', 'Automotor']);
+export type TipoTurno = z.infer<typeof TipoTurnoSchema>;
 
-export interface RangoTurno {
-  dia?: number; // 0 - 6 (Domingo - Sabado) Como en el Date.getDay()
-  desde?: string;
-  hasta?: string;
-  duracion?: number; // Minutos
-  cantidad?: number; // Cantidad total de turnos en el rango
-}
+export const RangoTurnoSchema = z.object({
+  dia: z.number().optional(), // 0 - 6 (Domingo - Sabado) Como en el Date.getDay()
+  desde: z.string().optional(),
+  hasta: z.string().optional(),
+  duracion: z.number().optional(), // Minutos
+  cantidad: z.number().optional(), // Cantidad total de turnos en el rango
+});
+export type RangoTurno = z.infer<typeof RangoTurnoSchema>;
 
+export const ConfigTurnoSchema = z
+  .object({
+    _id: z.string().optional().meta({ 'x-bson': 'objectId' }),
+
+    // Inputs
+    tipoTurno: TipoTurnoSchema.optional(),
+    rangos: z.array(RangoTurnoSchema).optional().meta({ 'x-bson': 'mixed' }),
+    prefijo: z.string().optional(), // Para poner el número del turno
+    direccion: z.string().optional(),
+    detalles: z.string().optional(),
+
+    // Tenancy
+    idCliente: z
+      .string()
+      .optional()
+      .meta({ 'x-bson': 'objectId', 'x-ref': 'ClienteSchema' }),
+    idUsuario: z
+      .string()
+      .optional()
+      .meta({ 'x-bson': 'objectId', 'x-ref': 'UsuarioSchema' }),
+
+    // Populates
+    cliente: z
+      .custom<ICliente>()
+      .optional()
+      .meta({
+        'x-populate': {
+          ref: 'ClienteSchema',
+          localField: 'idCliente',
+          foreignField: '_id',
+          justOne: true,
+        },
+      }),
+    usuario: z
+      .custom<IUsuario>()
+      .optional()
+      .meta({
+        'x-populate': {
+          ref: 'UsuarioSchema',
+          localField: 'idUsuario',
+          foreignField: '_id',
+          justOne: true,
+        },
+      }),
+  })
+  .meta({ 'x-collection': 'configturnos' });
+
+// Entidad: tipo escrito a mano, con la misma forma que el schema (ver
+// CLAUDE.md §2). `npm run check:paridad` verifica que coincidan.
 export interface IConfigTurno {
   _id?: string;
   // Inputs
@@ -27,12 +79,16 @@ export interface IConfigTurno {
   usuario?: IUsuario;
 }
 
-type OmitirCreate = '_id' | 'cliente' | 'usuario';
+export const CreateConfigTurnoSchema = ConfigTurnoSchema.partial().omit({
+  _id: true,
+  usuario: true,
+  cliente: true,
+});
+export type ICreateConfigTurno = z.infer<typeof CreateConfigTurnoSchema>;
 
-export interface ICreateConfigTurno
-  extends Omit<Partial<IConfigTurno>, OmitirCreate> {}
-
-type OmitirUpdate = '_id' | 'cliente' | 'usuario';
-
-export interface IUpdateConfigTurno
-  extends Omit<Partial<IConfigTurno>, OmitirUpdate> {}
+export const UpdateConfigTurnoSchema = ConfigTurnoSchema.partial().omit({
+  _id: true,
+  usuario: true,
+  cliente: true,
+});
+export type IUpdateConfigTurno = z.infer<typeof UpdateConfigTurnoSchema>;

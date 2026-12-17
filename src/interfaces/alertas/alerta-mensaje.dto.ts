@@ -1,22 +1,29 @@
-export interface ICrearAlertaMensaje {
-  idAlerta?: string;
-  idCliente?: string;
+import { z } from 'zod';
+export const CrearAlertaMensajeSchema = z.object({
+  idAlerta: z.string().optional(),
+  idCliente: z.string().optional(),
+
   /**
    * @deprecated se usa idConfigVecino
    */
-  idVecino?: string;
-  idConfigVecino?: string;
-  idUsuario?: string;
-  mensaje?: string;
-  remitente?: string;
-}
+  idVecino: z.string().optional(),
+  idConfigVecino: z.string().optional(),
+  idUsuario: z.string().optional(),
+  mensaje: z.string().optional(),
+  remitente: z.string().optional(),
+});
+export type ICrearAlertaMensaje = z.infer<typeof CrearAlertaMensajeSchema>;
 
-export interface IUpdateAlertaMensaje {
-  mensaje?: string;
-}
+export const UpdateAlertaMensajeSchema = z.object({
+  mensaje: z.string().optional(),
+});
+export type IUpdateAlertaMensaje = z.infer<typeof UpdateAlertaMensajeSchema>;
 
 /** Marca leídos los mensajes del vecino de la alerta (PUT alertaMensajes/leidos) */
-export interface IMarcarLeidosAlertaMensajes {
-  idAlerta: string;
-  idUsuarioLectura: string;
-}
+export const MarcarLeidosAlertaMensajesSchema = z.object({
+  idAlerta: z.string(),
+  idUsuarioLectura: z.string(),
+});
+export type IMarcarLeidosAlertaMensajes = z.infer<
+  typeof MarcarLeidosAlertaMensajesSchema
+>;

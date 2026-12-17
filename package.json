@@ -1,9 +1,23 @@
 {
   "name": "seguridad-modelos",
   "packageManager": "yarn@4.1.0",
-  "version": "1.2.0",
-  "description": "Modelos para el sitema de seguridad",
+  "version": "1.3.0",
+  "description": "Modelos para el sitema de seguridad. Schemas Zod + tipos TypeScript inferidos.",
   "author": "GPE Sistemas",
   "license": "Private",
-  "repository": "https://github.com/GPE-Sistemas/seguridad-modelos"
+  "repository": "https://github.com/GPE-Sistemas/seguridad-modelos",
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check:ciclos": "node scripts/check-ciclos.mjs",
+    "check:paridad": "node scripts/check-paridad.mjs",
+    "gen:json-schema": "node scripts/gen-json-schema.mjs",
+    "gen:bundle-go": "node scripts/sync-bundle-go.mjs"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
 }

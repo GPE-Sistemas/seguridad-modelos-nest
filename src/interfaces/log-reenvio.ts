@@ -1,11 +1,53 @@
+import { z } from 'zod';
 import { ICliente } from './cliente';
 
-export interface Credenciales {
-  usuario: string; // Usuario de las credenciales
-  password: string; // Password de las credenciales
-  apikey?: string; // Apikey de las credenciales
-}
+export const CredencialesSchema = z.object({
+  usuario: z.string(), // Usuario de las credenciales
+  password: z.string(), // Password de las credenciales
+  apikey: z.string().optional(), // Apikey de las credenciales
+});
+export type Credenciales = z.infer<typeof CredencialesSchema>;
 
+export const LogReenvioSchema = z
+  .object({
+    _id: z.string().optional().meta({ 'x-bson': 'objectId' }),
+    fechaCreacion: z.string().optional().meta({ 'x-bson': 'date' }), // Está al pedo (Sort con _id hace lo mismo, pero es más fácil buscar por fecha con esta propiedad)
+    idCliente: z
+      .string()
+      .optional()
+      .meta({ 'x-bson': 'objectId', 'x-ref': 'ClienteSchema' }),
+    fechaEnvio: z.string().optional().meta({ 'x-bson': 'date' }), // Fecha del envío
+    urlDestino: z.string().optional(), // URL del destino
+    credenciales: CredencialesSchema.optional().meta({ 'x-bson': 'mixed' }), // Credenciales de la API, si es que se usaron
+    tipoEnvio: z.enum(['GET', 'POST', 'PUT', 'DELETE']).optional(),
+    codigoRespuesta: z.number().optional(), // Código de respuesta HTTP
+    respuesta: z
+      .record(z.string(), z.any())
+      .optional()
+      .meta({ 'x-bson': 'mixed' }), // Seguro un json o un string
+    body: z.record(z.string(), z.any()).optional().meta({ 'x-bson': 'mixed' }), // Body del envío, si es que se envió algo
+    headers: z
+      .record(z.string(), z.string())
+      .optional()
+      .meta({ 'x-bson': 'mixed' }), // Headers del envío, si es que se enviaron
+
+    // Virtuals
+    cliente: z
+      .custom<ICliente>()
+      .optional()
+      .meta({
+        'x-populate': {
+          ref: 'ClienteSchema',
+          localField: 'idCliente',
+          foreignField: '_id',
+          justOne: true,
+        },
+      }),
+  })
+  .meta({ 'x-collection': 'logreenvios' });
+
+// Entidad: tipo escrito a mano, con la misma forma que el schema (ver
+// CLAUDE.md §2). `npm run check:paridad` verifica que coincidan.
 export interface ILogReenvio {
   _id?: string;
   fechaCreacion?: string; // Está al pedo (Sort con _id hace lo mismo, pero es más fácil buscar por fecha con esta propiedad)
@@ -23,7 +65,15 @@ export interface ILogReenvio {
   cliente?: ICliente;
 }
 
-type Omitir = '_id' | 'cliente' | 'fechaCreacion';
-
-export interface ICreateLogReenvio extends Omit<Partial<ILogReenvio>, Omitir> {}
-export interface IUpdateLogReenvio extends Omit<Partial<ILogReenvio>, Omitir> {}
+export const CreateLogReenvioSchema = LogReenvioSchema.partial().omit({
+  _id: true,
+  fechaCreacion: true,
+  cliente: true,
+});
+export type ICreateLogReenvio = z.infer<typeof CreateLogReenvioSchema>;
+export const UpdateLogReenvioSchema = LogReenvioSchema.partial().omit({
+  _id: true,
+  fechaCreacion: true,
+  cliente: true,
+});
+export type IUpdateLogReenvio = z.infer<typeof UpdateLogReenvioSchema>;

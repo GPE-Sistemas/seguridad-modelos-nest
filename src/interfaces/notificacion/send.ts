@@ -1,26 +1,32 @@
-export interface ISendNotificacion {
-  enviarA:
-    | "Todos"
-    | "Vecinos"
-    | "Localidades"
-    | "Barrios"
-    | "Listas"
-    | string;
+import { z } from 'zod';
+export const SendNotificacionSchema = z.object({
+  enviarA: z.union([
+    z.literal('Todos'),
+    z.literal('Vecinos'),
+    z.literal('Localidades'),
+    z.literal('Barrios'),
+    z.literal('Listas'),
+    z.string(),
+  ]),
+
   /**
    * @deprecated usar `idsConfigVecinos` (`_id` de ConfigVecino). Son ids de la colección
    * vecinos; se siguen aceptando por compatibilidad hasta la fase C.
    */
-  idsVecinos?: string[];
+  idsVecinos: z.array(z.string()).optional(),
+
   /** Con `enviarA: "Vecinos"`: `_id` de los ConfigVecino destinatarios. */
-  idsConfigVecinos?: string[];
-  idCliente?: string;
-  idsLocalidades?: string[];
-  idsBarrios?: string[];
+  idsConfigVecinos: z.array(z.string()).optional(),
+  idCliente: z.string().optional(),
+  idsLocalidades: z.array(z.string()).optional(),
+  idsBarrios: z.array(z.string()).optional(),
+
   /** Con `enviarA: "Listas"`: listas de difusión destinatarias. Ver `IListaDifusion`. */
-  idsListasDifusion?: string[];
+  idsListasDifusion: z.array(z.string()).optional(),
 
   //
-  titulo?: string;
-  mensaje?: string;
-  data?: { [key: string]: string };
-}
+  titulo: z.string().optional(),
+  mensaje: z.string().optional(),
+  data: z.record(z.string(), z.string()).optional(),
+});
+export type ISendNotificacion = z.infer<typeof SendNotificacionSchema>;

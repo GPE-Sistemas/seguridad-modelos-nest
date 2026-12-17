@@ -1,17 +1,22 @@
-import { ICoordenadas } from "../../auxiliares/coordenadas";
-import { TipoDePunto } from "./schema";
+import { z } from 'zod';
+import { TipoDePuntoSchema } from './schema';
+import { CoordenadasSchema } from '../../auxiliares/coordenadas';
 
-export interface IUpdatePunto {
-  tipo?: TipoDePunto; // 'Escuela'
-  nombre?: string;
-  descripcion?: string;
-  areaDeCobertura?: number; // En metros
-  geojson?: {
-    type: "Point"; //  Point LineString  Polygon  MultiPoint  MultiLineString  MultiPolygon  GeometryCollection
-    coordinates: [number, number];
-  };
-  coordenadas?: ICoordenadas;
-  urlIcono?: string;
+export const UpdatePuntoSchema = z.object({
+  tipo: TipoDePuntoSchema.optional(), // 'Escuela'
+  nombre: z.string().optional(),
+  descripcion: z.string().optional(),
+  areaDeCobertura: z.number().optional(), // En metros
+  geojson: z
+    .object({
+      type: z.literal('Point'), //  Point LineString  Polygon  MultiPoint  MultiLineString  MultiPolygon  GeometryCollection
+      coordinates: z.tuple([z.number(), z.number()]),
+    })
+    .optional(),
+  coordenadas: CoordenadasSchema.optional(),
+  urlIcono: z.string().optional(),
+
   // Tenant
-  idCliente?: string;
-}
+  idCliente: z.string().optional(),
+});
+export type IUpdatePunto = z.infer<typeof UpdatePuntoSchema>;

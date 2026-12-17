@@ -1,120 +1,143 @@
-import { IConfigSirena, ICoordenadas, ModeloSirena } from '../..';
-import { HwSirena } from './firmware-sirena.model';
+import { z } from 'zod';
+import { CoordenadasSchema } from '../../auxiliares/coordenadas';
+import { ConfigSirenaSchema } from './config';
+import { ModeloSirenaSchema } from './sirena.model';
+import { HwSirenaSchema } from './firmware-sirena.model';
 
-export interface ICrearSirena {
-  fechaCreacion?: string;
-  versionFirmware?: string;
-  chipId?: string;
-  activa?: boolean;
-  online?: boolean;
-  ubicacionGps?: ICoordenadas;
-  direccionGps?: string;
+export const CrearSirenaSchema = z.object({
+  fechaCreacion: z.string().optional(),
+  versionFirmware: z.string().optional(),
+  chipId: z.string().optional(),
+  activa: z.boolean().optional(),
+  online: z.boolean().optional(),
+  ubicacionGps: CoordenadasSchema.optional(),
+  direccionGps: z.string().optional(),
+
   // GEOJSON
   // https://www.mongodb.com/docs/manual/reference/geojson/
   // type es el tipo de objeto a guardar
   //  Point LineString  Polygon  MultiPoint  MultiLineString  MultiPolygon  GeometryCollection
-  geojson?: {
-    type: 'Point';
-    coordinates: [number, number];
-  };
-  ubicacionManual?: ICoordenadas;
-  direccionManual?: string;
-  idLocalidad?: string;
-  idBarrio?: string;
-  idCliente?: string;
-  luzEncendida?: boolean;
-  sonidoEncendido?: boolean;
-  iccidSim?: string;
-  wakeup?: number;
-  imei?: string;
-  rssi?: number;
-  ber?: number;
-  actualizando?: boolean;
-  fechaOnline?: string;
-  fechaOffline?: string;
-  acumuladoOnline?: number;
-  acumuladoOffline?: number;
-  acumuladoReflector?: number;
-  acumuladoSirena?: number;
-  tipo?: string;
-  errorSd?: string | null;
-  errorActualizacion?: boolean;
-  datosHw?: {
-    numeroNac?: string;
-    version?: string;
-    fuenteExterna?: boolean;
-    fechaDeFabricacion?: string;
-  };
-  configs?: IConfigSirena;
+  geojson: z
+    .object({
+      type: z.literal('Point'),
+      coordinates: z.tuple([z.number(), z.number()]),
+    })
+    .optional(),
+  ubicacionManual: CoordenadasSchema.optional(),
+  direccionManual: z.string().optional(),
+  idLocalidad: z.string().optional(),
+  idBarrio: z.string().optional(),
+  idCliente: z.string().optional(),
+  luzEncendida: z.boolean().optional(),
+  sonidoEncendido: z.boolean().optional(),
+  iccidSim: z.string().optional(),
+  wakeup: z.number().optional(),
+  imei: z.string().optional(),
+  rssi: z.number().optional(),
+  ber: z.number().optional(),
+  actualizando: z.boolean().optional(),
+  fechaOnline: z.string().optional(),
+  fechaOffline: z.string().optional(),
+  acumuladoOnline: z.number().optional(),
+  acumuladoOffline: z.number().optional(),
+  acumuladoReflector: z.number().optional(),
+  acumuladoSirena: z.number().optional(),
+  tipo: z.string().optional(),
+  errorSd: z.union([z.string(), z.null()]).optional(),
+  errorActualizacion: z.boolean().optional(),
+  datosHw: z
+    .object({
+      numeroNac: z.string().optional(),
+      version: z.string().optional(),
+      fuenteExterna: z.boolean().optional(),
+      fechaDeFabricacion: z.string().optional(),
+    })
+    .optional(),
+  configs: ConfigSirenaSchema.optional(),
+
   /**
    * Modelo físico de la sirena
    * NAC - Avatis - Alarcom - ETC
    */
-  modeloSirena?: ModeloSirena;
-}
+  modeloSirena: ModeloSirenaSchema.optional(),
+});
+export type ICrearSirena = z.infer<typeof CrearSirenaSchema>;
 
-export interface IUpdateSirena {
-  activa?: boolean;
-  online?: boolean;
-  ubicacionGps?: ICoordenadas;
-  direccionGps?: string;
+export const UpdateSirenaSchema = z.object({
+  activa: z.boolean().optional(),
+  online: z.boolean().optional(),
+  ubicacionGps: CoordenadasSchema.optional(),
+  direccionGps: z.string().optional(),
+
   // GEOJSON
   // https://www.mongodb.com/docs/manual/reference/geojson/
   // type es el tipo de objeto a guardar
   //  Point LineString  Polygon  MultiPoint  MultiLineString  MultiPolygon  GeometryCollection
-  geojson?: {
-    type: 'Point';
-    coordinates: [number, number];
-  };
-  ubicacionManual?: ICoordenadas;
-  direccionManual?: string;
-  idLocalidad?: string;
-  idBarrio?: string;
-  idCliente?: string;
-  luzEncendida?: boolean;
-  sonidoEncendido?: boolean;
-  iccidSim?: string;
-  wakeup?: number;
-  imei?: string;
-  rssi?: number;
-  ber?: number;
-  actualizando?: boolean;
-  fechaOnline?: string;
-  fechaOffline?: string;
-  instaladaEn?: string;
-  acumuladoOnline?: number;
-  acumuladoOffline?: number;
-  acumuladoReflector?: number;
-  acumuladoSirena?: number;
-  tipo?: string;
-  errorSd?: string | null;
-  errorActualizacion?: boolean;
-  datosHw?: {
-    numeroNac?: string;
-    version?: string;
-    fuenteExterna?: boolean;
-    fechaDeFabricacion?: string;
-  };
+  geojson: z
+    .object({
+      type: z.literal('Point'),
+      coordinates: z.tuple([z.number(), z.number()]),
+    })
+    .optional(),
+  ubicacionManual: CoordenadasSchema.optional(),
+  direccionManual: z.string().optional(),
+  idLocalidad: z.string().optional(),
+  idBarrio: z.string().optional(),
+  idCliente: z.string().optional(),
+  luzEncendida: z.boolean().optional(),
+  sonidoEncendido: z.boolean().optional(),
+  iccidSim: z.string().optional(),
+  wakeup: z.number().optional(),
+  imei: z.string().optional(),
+  rssi: z.number().optional(),
+  ber: z.number().optional(),
+  actualizando: z.boolean().optional(),
+  fechaOnline: z.string().optional(),
+  fechaOffline: z.string().optional(),
+  instaladaEn: z.string().optional(),
+  acumuladoOnline: z.number().optional(),
+  acumuladoOffline: z.number().optional(),
+  acumuladoReflector: z.number().optional(),
+  acumuladoSirena: z.number().optional(),
+  tipo: z.string().optional(),
+  errorSd: z.union([z.string(), z.null()]).optional(),
+  errorActualizacion: z.boolean().optional(),
+  datosHw: z
+    .object({
+      numeroNac: z.string().optional(),
+      version: z.string().optional(),
+      fuenteExterna: z.boolean().optional(),
+      fechaDeFabricacion: z.string().optional(),
+    })
+    .optional(),
+
   // configs de la sirena
-  configs?: IConfigSirena;
+  configs: ConfigSirenaSchema.optional(),
+
   /**
    * Modelo físico de la sirena
    * NAC - Avatis - Alarcom - ETC
    */
-  modeloSirena?: ModeloSirena;
-  /** Volúmenes confirmados por el NAC32 (VOLUMEN_CONFIGURADO / AUTH_SIRENA), 0 a 100 */
-  volumenSirena?: number;
-  volumenVoz?: number;
-  fechaVolumen?: string;
-  /** Hardware y chip que informa el AUTH (NAC32 nuevo: 'v2' / 'esp32s3') */
-  hw?: HwSirena;
-  chip?: string;
-}
+  modeloSirena: ModeloSirenaSchema.optional(),
 
-export interface IResumenSirenasPorCliente {
-  cliente: string;
-  cantidad: number;
-}
+  /** Volúmenes confirmados por el NAC32 (VOLUMEN_CONFIGURADO / AUTH_SIRENA), 0 a 100 */
+  volumenSirena: z.number().optional(),
+  volumenVoz: z.number().optional(),
+  fechaVolumen: z.string().optional(),
+
+  /** Hardware y chip que informa el AUTH (NAC32 nuevo: 'v2' / 'esp32s3') */
+  hw: HwSirenaSchema.optional(),
+  chip: z.string().optional(),
+});
+export type IUpdateSirena = z.infer<typeof UpdateSirenaSchema>;
+
+export const ResumenSirenasPorClienteSchema = z.object({
+  cliente: z.string(),
+  cantidad: z.number(),
+});
+export type IResumenSirenasPorCliente = z.infer<
+  typeof ResumenSirenasPorClienteSchema
+>;
 
 // Mensajes
 
@@ -146,243 +169,234 @@ enum ETipoEventoSirena {
   ENCENDER_PANICO_CONTROL = 'ENCENDER_PANICO_CONTROL',
 }
 
-enum ETipoEventoMensajeSirena {
-  AUTH_SIRENA = 'AUTH_SIRENA',
-  UBICACION_SIRENA = 'UBICACION_SIRENA',
-  SONIDO_ENCENDIDO = 'SONIDO_ENCENDIDO',
-  SONIDO_ENCENDIDO_OPERADOR = 'SONIDO_ENCENDIDO_OPERADOR',
-  SONIDO_APAGADO = 'SONIDO_APAGADO',
-  SONIDO_APAGADO_OPERADOR = 'SONIDO_APAGADO_OPERADOR',
-  BALIZA_ENCENDIDA = 'BALIZA_ENCENDIDA',
-  BALIZA_ENCENDIDA_OPERADOR = 'BALIZA_ENCENDIDA_OPERADOR',
-  BALIZA_APAGADA = 'BALIZA_APAGADA',
-  BALIZA_APAGADA_OPERADOR = 'BALIZA_APAGADA_OPERADOR',
-  PANICO_ENCENDIDO = 'PANICO_ENCENDIDO',
-  PANICO_ENCENDIDO_OPERADOR = 'PANICO_ENCENDIDO_OPERADOR',
-  PANICO_APAGADO = 'PANICO_APAGADO',
-  PANICO_APAGADO_OPERADOR = 'PANICO_APAGADO_OPERADOR',
-  CONTROL_NO_CONOCIDO = 'CONTROL_NO_CONOCIDO',
-  ERROR_SD = 'ERROR_SD',
-  CONTROL_PANICO = 'CONTROL_PANICO',
-}
+export const TipoEventoSirenaSchema = z.enum([
+  'AUTH_SIRENA',
+  'UBICACION_SIRENA',
+  'ENCENDER_BALIZA',
+  'APAGAR_BALIZA',
+  'ENCENDER_SONIDO',
+  'APAGAR_SONIDO',
+  'BALIZA_ENCENDIDA',
+  'BALIZA_APAGADA',
+  'SONIDO_ENCENDIDO',
+  'SONIDO_APAGADO',
+  'PERIFONEO',
+  'ACTUALIZAR_FIRMWARE',
+  'COMANDO_RF',
+  'CONTROL_AGREGAR',
+  'CONTROL_BORRAR',
+  'AUDIO_CLIENTE',
+  'ENCENDER_PANICO',
+  'COMANDO_RESET',
+  'COMANDO_AUTH',
+  'ERROR_SD',
+  'ENCENDER_BALIZA_OPERADOR',
+  'ENCENDER_SONIDO_OPERADOR',
+  'ENCENDER_PANICO_OPERADOR',
+  'ENCENDER_BALIZA_CONTROL',
+  'ENCENDER_SONIDO_CONTROL',
+  'ENCENDER_PANICO_CONTROL',
+]);
+export type TipoEventoSirena = z.infer<typeof TipoEventoSirenaSchema>;
 
-enum ETipoEventoComandoSirena {
-  ENCENDER_PANICO = 'ENCENDER_PANICO',
-  ENCENDER_PANICO_OPERADOR = 'ENCENDER_PANICO_OPERADOR',
-  ENCENDER_PANICO_CONTROL = 'ENCENDER_PANICO_CONTROL',
-  ENCENDER_BALIZA = 'ENCENDER_BALIZA',
-  ENCENDER_BALIZA_OPERADOR = 'ENCENDER_BALIZA_OPERADOR',
-  ENCENDER_BALIZA_CONTROL = 'ENCENDER_BALIZA_CONTROL',
-  ENCENDER_SONIDO = 'ENCENDER_SONIDO',
-  ENCENDER_SONIDO_OPERADOR = 'ENCENDER_SONIDO_OPERADOR',
-  ENCENDER_SONIDO_CONTROL = 'ENCENDER_SONIDO_CONTROL',
-  COMANDO_RF = 'COMANDO_RF',
-  CONTROL_BORRAR = 'CONTROL_BORRAR',
-  CONTROL_AGREGAR = 'CONTROL_AGREGAR',
-  AUDIO_CLIENTE = 'AUDIO_CLIENTE',
-  COMANDO_RESET = 'COMANDO_RESET',
-  ACTUALIZAR_FIRMWARE = 'ACTUALIZAR_FIRMWARE',
-}
+export const TipoEventoMensajeSirenaSchema = z.enum([
+  'AUTH_SIRENA',
+  'UBICACION_SIRENA',
+  'SONIDO_ENCENDIDO',
+  'SONIDO_ENCENDIDO_OPERADOR',
+  'SONIDO_APAGADO',
+  'SONIDO_APAGADO_OPERADOR',
+  'BALIZA_ENCENDIDA',
+  'BALIZA_ENCENDIDA_OPERADOR',
+  'BALIZA_APAGADA',
+  'BALIZA_APAGADA_OPERADOR',
+  'PANICO_ENCENDIDO',
+  'PANICO_ENCENDIDO_OPERADOR',
+  'PANICO_APAGADO',
+  'PANICO_APAGADO_OPERADOR',
+  'CONTROL_NO_CONOCIDO',
+  'ERROR_SD',
+  'CONTROL_PANICO',
+  'AUDIO_CLIENTE_RES',
+  'error',
+  'PERIFONEO_ESTADO',
+  'LLAMADA_SOLICITADA',
+  'LLAMADA_CANCELADA',
+  'BOTON_LLAMADA',
+  'VOLUMEN_CONFIGURADO',
+  'BOTON_BLE_PANICO',
+]);
+export type TipoEventoMensajeSirena = z.infer<
+  typeof TipoEventoMensajeSirenaSchema
+>;
 
-export type TipoEventoSirena =
-  | 'AUTH_SIRENA'
-  | 'UBICACION_SIRENA'
-  | 'ENCENDER_BALIZA'
-  | 'APAGAR_BALIZA'
-  | 'ENCENDER_SONIDO'
-  | 'APAGAR_SONIDO'
-  | 'BALIZA_ENCENDIDA'
-  | 'BALIZA_APAGADA'
-  | 'SONIDO_ENCENDIDO'
-  | 'SONIDO_APAGADO'
-  | 'PERIFONEO'
-  | 'ACTUALIZAR_FIRMWARE'
-  | 'COMANDO_RF'
-  | 'CONTROL_AGREGAR'
-  | 'CONTROL_BORRAR'
-  | 'AUDIO_CLIENTE'
-  | 'ENCENDER_PANICO'
-  | 'COMANDO_RESET'
-  | 'COMANDO_AUTH'
-  | 'ERROR_SD'
-  | 'ENCENDER_BALIZA_OPERADOR'
-  | 'ENCENDER_SONIDO_OPERADOR'
-  | 'ENCENDER_PANICO_OPERADOR'
-  | 'ENCENDER_BALIZA_CONTROL'
-  | 'ENCENDER_SONIDO_CONTROL'
-  | 'ENCENDER_PANICO_CONTROL';
+export const TipoEventoComandoSirenaSchema = z.enum([
+  'ENCENDER_PANICO',
+  'ENCENDER_PANICO_OPERADOR',
+  'ENCENDER_PANICO_CONTROL',
+  'ENCENDER_BALIZA',
+  'ENCENDER_BALIZA_OPERADOR',
+  'ENCENDER_BALIZA_CONTROL',
+  'ENCENDER_SONIDO',
+  'ENCENDER_SONIDO_OPERADOR',
+  'ENCENDER_SONIDO_CONTROL',
+  'COMANDO_RF',
+  'CONTROL_BORRAR',
+  'CONTROL_AGREGAR',
+  'AUDIO_CLIENTE',
+  'COMANDO_RESET',
+  'ACTUALIZAR_FIRMWARE',
+  'PERIFONEO_INICIAR',
+  'PERIFONEO_FIN',
+  'PERIFONEO_TURNO',
+  'CONFIGURAR_VOLUMEN',
+]);
+export type TipoEventoComandoSirena = z.infer<
+  typeof TipoEventoComandoSirenaSchema
+>;
 
-export type TipoEventoMensajeSirena =
-  | 'AUTH_SIRENA'
-  | 'UBICACION_SIRENA'
-  | 'SONIDO_ENCENDIDO'
-  | 'SONIDO_ENCENDIDO_OPERADOR'
-  | 'SONIDO_APAGADO'
-  | 'SONIDO_APAGADO_OPERADOR'
-  | 'BALIZA_ENCENDIDA'
-  | 'BALIZA_ENCENDIDA_OPERADOR'
-  | 'BALIZA_APAGADA'
-  | 'BALIZA_APAGADA_OPERADOR'
-  | 'PANICO_ENCENDIDO'
-  | 'PANICO_ENCENDIDO_OPERADOR'
-  | 'PANICO_APAGADO'
-  | 'PANICO_APAGADO_OPERADOR'
-  | 'CONTROL_NO_CONOCIDO'
-  | 'ERROR_SD'
-  | 'CONTROL_PANICO'
-  // Respuestas a AUDIO_CLIENTE: AUDIO_CLIENTE_RES si sonó; si no, `error` con
-  // `error: 'ERROR_AUDIO_CLIENTE' | 'error sonido'` y `comando_id` = idAudio (IDataErrorSirena)
-  | 'AUDIO_CLIENTE_RES'
-  | 'error'
-  // Perifoneo en vivo y llamada del vecino (fases 2 y 3, doc Perifoneo VoIP NAC32 §7.2)
-  | 'PERIFONEO_ESTADO'
-  | 'LLAMADA_SOLICITADA'
-  | 'LLAMADA_CANCELADA'
-  // Botón de llamada del NAC32 (trama TCP 0x13): crea la alerta de la sirena y abre una sesión `microfono`
-  | 'BOTON_LLAMADA'
-  // Respuesta del NAC32 a CONFIGURAR_VOLUMEN (trama TCP 0x14): los dos volúmenes que quedaron guardados
-  | 'VOLUMEN_CONFIGURADO'
-  // NAC32: se apretó un botón de pánico Bluetooth (trama TCP 0x15). La placa no hace nada sola: decide la plataforma
-  | 'BOTON_BLE_PANICO';
+export const DataAuthSirenaSchema = z.object({
+  chipId: z.string(),
+  chipKey: z.string(),
+  firmware: z.string(),
+  operador: z.string().optional(),
+  apn: z.string().optional(),
+  iccid: z.string().optional(),
+  wakeup: z.number().optional(),
+  imei: z.string().optional(),
+  rssi: z.number().optional(),
+  ber: z.number().optional(),
+  imsi: z.string().optional(),
 
-export type TipoEventoComandoSirena =
-  | 'ENCENDER_PANICO'
-  | 'ENCENDER_PANICO_OPERADOR'
-  | 'ENCENDER_PANICO_CONTROL'
-  | 'ENCENDER_BALIZA'
-  | 'ENCENDER_BALIZA_OPERADOR'
-  | 'ENCENDER_BALIZA_CONTROL'
-  | 'ENCENDER_SONIDO'
-  | 'ENCENDER_SONIDO_OPERADOR'
-  | 'ENCENDER_SONIDO_CONTROL'
-  | 'COMANDO_RF'
-  | 'CONTROL_BORRAR'
-  | 'CONTROL_AGREGAR'
-  | 'AUDIO_CLIENTE'
-  | 'COMANDO_RESET'
-  | 'ACTUALIZAR_FIRMWARE'
-  // Perifoneo en vivo (fase 2, §7.2). No llevan credenciales: el TCP 5050 no está cifrado.
-  | 'PERIFONEO_INICIAR'
-  | 'PERIFONEO_FIN'
-  | 'PERIFONEO_TURNO'
-  // Volumen del NAC32: la placa contesta VOLUMEN_CONFIGURADO, o `error` (error-formato / error-config)
-  | 'CONFIGURAR_VOLUMEN';
-
-export interface IDataAuthSirena {
-  chipId: string;
-  chipKey: string;
-  firmware: string;
-  operador?: string;
-  apn?: string;
-  iccid?: string;
-  wakeup?: number;
-  imei?: string;
-  rssi?: number;
-  ber?: number;
-  imsi?: string;
   /** NAC32 nuevo: hardware ('v2'), chip ('esp32s3') y módulo celular */
-  hw?: HwSirena;
-  chip?: string;
-  modulo?: string;
+  hw: HwSirenaSchema.optional(),
+  chip: z.string().optional(),
+  modulo: z.string().optional(),
+
   /** NAC32 con volumen configurable: lo que tiene guardado la placa */
-  volumenSirena?: number;
-  volumenVoz?: number;
-}
+  volumenSirena: z.number().optional(),
+  volumenVoz: z.number().optional(),
+});
+export type IDataAuthSirena = z.infer<typeof DataAuthSirenaSchema>;
 
-export interface IDataUbicacionSirena {
-  chipId: string;
-  lat: number;
-  lng: number;
-}
+export const DataUbicacionSirenaSchema = z.object({
+  chipId: z.string(),
+  lat: z.number(),
+  lng: z.number(),
+});
+export type IDataUbicacionSirena = z.infer<typeof DataUbicacionSirenaSchema>;
 
-export interface IDataBalizaSirena {
-  id?: string;
-  chipId?: string;
-  duracion?: number;
+export const DataBalizaSirenaSchema = z.object({
+  id: z.string().optional(),
+  chipId: z.string().optional(),
+  duracion: z.number().optional(),
+
   /**
    * @deprecated usar `idConfigVecino`. Id de la colección vecinos, solo compat.
    */
-  idVecino?: string;
+  idVecino: z.string().optional(),
+
   /** `_id` del ConfigVecino que dispara el comando (identidad actual del vecino). */
-  idConfigVecino?: string;
-  idCliente?: string;
-  chipIdControl?: string;
-  origen?: string;
-  motivo?: string;
-}
+  idConfigVecino: z.string().optional(),
+  idCliente: z.string().optional(),
+  chipIdControl: z.string().optional(),
+  origen: z.string().optional(),
+  motivo: z.string().optional(),
+});
+export type IDataBalizaSirena = z.infer<typeof DataBalizaSirenaSchema>;
 
-export interface IDataBalizaSirenaOperador {
-  id?: string;
-  chipId?: string;
-  duracion?: number;
-  idOperador?: string;
-  idCliente?: string;
-  chipIdControl?: string;
-}
+export const DataBalizaSirenaOperadorSchema = z.object({
+  id: z.string().optional(),
+  chipId: z.string().optional(),
+  duracion: z.number().optional(),
+  idOperador: z.string().optional(),
+  idCliente: z.string().optional(),
+  chipIdControl: z.string().optional(),
+});
+export type IDataBalizaSirenaOperador = z.infer<
+  typeof DataBalizaSirenaOperadorSchema
+>;
 
-export interface IDataSonidoSirena {
-  id?: string;
-  chipId?: string;
-  sonido?: string;
-  duracion?: number;
+export const DataSonidoSirenaSchema = z.object({
+  id: z.string().optional(),
+  chipId: z.string().optional(),
+  sonido: z.string().optional(),
+  duracion: z.number().optional(),
+
   /**
    * @deprecated usar `idConfigVecino`. Id de la colección vecinos, solo compat.
    */
-  idVecino?: string;
+  idVecino: z.string().optional(),
+
   /** `_id` del ConfigVecino que dispara el comando (identidad actual del vecino). */
-  idConfigVecino?: string;
-  idCliente?: string;
-  chipIdControl?: string;
-  origen?: string;
-  motivo?: string;
-}
+  idConfigVecino: z.string().optional(),
+  idCliente: z.string().optional(),
+  chipIdControl: z.string().optional(),
+  origen: z.string().optional(),
+  motivo: z.string().optional(),
+});
+export type IDataSonidoSirena = z.infer<typeof DataSonidoSirenaSchema>;
 
-export interface IDataSonidoSirenaOperador {
-  id?: string;
-  chipId?: string;
-  sonido?: string;
-  duracion?: number;
-  idOperador?: string;
-  idCliente?: string;
-  chipIdControl?: string;
-}
+export const DataSonidoSirenaOperadorSchema = z.object({
+  id: z.string().optional(),
+  chipId: z.string().optional(),
+  sonido: z.string().optional(),
+  duracion: z.number().optional(),
+  idOperador: z.string().optional(),
+  idCliente: z.string().optional(),
+  chipIdControl: z.string().optional(),
+});
+export type IDataSonidoSirenaOperador = z.infer<
+  typeof DataSonidoSirenaOperadorSchema
+>;
 
-export interface IDataActualizarFirmwareSirena {
-  url?: string;
-  chipId?: string;
-}
+export const DataActualizarFirmwareSirenaSchema = z.object({
+  url: z.string().optional(),
+  chipId: z.string().optional(),
+});
+export type IDataActualizarFirmwareSirena = z.infer<
+  typeof DataActualizarFirmwareSirenaSchema
+>;
 
-export interface IDataPerifoneoSirena {
-  posicion?: number;
-  url?: string;
-  chipId?: string;
-}
+export const DataPerifoneoSirenaSchema = z.object({
+  posicion: z.number().optional(),
+  url: z.string().optional(),
+  chipId: z.string().optional(),
+});
+export type IDataPerifoneoSirena = z.infer<typeof DataPerifoneoSirenaSchema>;
 
-export interface IDataControlSirena {
-  controles?: string[];
-  chipId?: string;
-  inicial?: boolean;
-}
+export const DataControlSirenaSchema = z.object({
+  controles: z.array(z.string()).optional(),
+  chipId: z.string().optional(),
+  inicial: z.boolean().optional(),
+});
+export type IDataControlSirena = z.infer<typeof DataControlSirenaSchema>;
 
 /**
  * El equipo arma la URL: GET /sirenas/sirena-wav/audio/{chipId}/{chipKey}/{idAudio}, y v2 le agrega
  * `?hw=v2&chip=esp32s3`. idAudio: letras, números, '-' y '_', hasta 64 (lo valida el firmware v2).
  * También es la forma de AUDIO_CLIENTE_RES.
  */
-export interface IDataAudioClienteSirena {
-  chipId?: string;
-  idAudio?: string;
-}
+export const DataAudioClienteSirenaSchema = z.object({
+  chipId: z.string().optional(),
+  idAudio: z.string().optional(),
+});
+export type IDataAudioClienteSirena = z.infer<
+  typeof DataAudioClienteSirenaSchema
+>;
 
 /** Evento `error` del equipo (los dos firmwares usan la misma forma) */
-export interface IDataErrorSirena {
-  chipId?: string;
+export const DataErrorSirenaSchema = z.object({
+  chipId: z.string().optional(),
+
   /** ej. 'ERROR_AUDIO_CLIENTE', 'error sonido', 'error-formato', 'error-evento' */
-  error?: string;
-  mensaje?: string;
+  error: z.string().optional(),
+  mensaje: z.string().optional(),
+
   /** El id del comando que falló (idAudio en AUDIO_CLIENTE) o "null" */
-  comando_id?: string;
-}
+  comando_id: z.string().optional(),
+});
+export type IDataErrorSirena = z.infer<typeof DataErrorSirenaSchema>;
 
 /**
  * - escucha_bocina: el NAC solo reproduce la voz del operador.
@@ -391,68 +405,82 @@ export interface IDataErrorSirena {
  * - microfono: lo abre el botón de llamada del NAC (BOTON_LLAMADA). Solo la subida del micrófono, siempre abierto y
  *   sin bajada; mediaMTX lo graba y cada trozo se guarda como audio de la alerta de la sirena.
  */
-export type ModoPerifoneo =
-  | 'escucha_bocina'
-  | 'bidireccional'
-  | 'llamada'
-  | 'microfono';
+export const ModoPerifoneoSchema = z.enum([
+  'escucha_bocina',
+  'bidireccional',
+  'llamada',
+  'microfono',
+]);
+export type ModoPerifoneo = z.infer<typeof ModoPerifoneoSchema>;
 
 /** Fase 2: backend → NAC. El NAC después pide las credenciales por HTTPS (ISesionPerifoneoNac). */
-export interface IDataPerifoneoIniciar {
-  chipId?: string;
-  idSesion: string;
-  modo: ModoPerifoneo;
-  /** Por defecto 600 */
-  duracionMaxS?: number;
-  volumenPct?: number;
-}
+export const DataPerifoneoIniciarSchema = z.object({
+  chipId: z.string().optional(),
+  idSesion: z.string(),
+  modo: ModoPerifoneoSchema,
 
-export interface IDataPerifoneoFin {
-  chipId?: string;
-  idSesion: string;
-}
+  /** Por defecto 600 */
+  duracionMaxS: z.number().optional(),
+  volumenPct: z.number().optional(),
+});
+export type IDataPerifoneoIniciar = z.infer<typeof DataPerifoneoIniciarSchema>;
+
+export const DataPerifoneoFinSchema = z.object({
+  chipId: z.string().optional(),
+  idSesion: z.string(),
+});
+export type IDataPerifoneoFin = z.infer<typeof DataPerifoneoFinSchema>;
 
 /**
  * Fase 2, solo `bidireccional`: el operador apretó (`hablaOperador: true`) o soltó el botón de hablar. El NAC cierra
  * el micrófono al instante sin esperar a detectar la voz, y lo vuelve a abrir al soltarlo.
  */
-export interface IDataPerifoneoTurno {
-  chipId?: string;
-  idSesion: string;
-  hablaOperador: boolean;
-}
+export const DataPerifoneoTurnoSchema = z.object({
+  chipId: z.string().optional(),
+  idSesion: z.string(),
+  hablaOperador: z.boolean(),
+});
+export type IDataPerifoneoTurno = z.infer<typeof DataPerifoneoTurnoSchema>;
 
 /** Fase 2: NAC → backend */
-export interface IDataPerifoneoEstado {
-  chipId?: string;
-  idSesion: string;
-  estado: 'conectando' | 'activo' | 'silenciado_sirena' | 'finalizado';
-  motivo?:
-    | 'fin_operador'
-    | 'duracion_max'
-    | 'sin_audio'
-    | 'red'
-    | 'error_sesion'
-    | 'ocupado';
+export const DataPerifoneoEstadoSchema = z.object({
+  chipId: z.string().optional(),
+  idSesion: z.string(),
+  estado: z.enum(['conectando', 'activo', 'silenciado_sirena', 'finalizado']),
+  motivo: z
+    .enum([
+      'fin_operador',
+      'duracion_max',
+      'sin_audio',
+      'red',
+      'error_sesion',
+      'ocupado',
+    ])
+    .optional(),
+
   /** Solo en sesiones `bidireccional` */
-  microfono?: 'abierto' | 'cerrado' | 'no_disponible';
-}
+  microfono: z.enum(['abierto', 'cerrado', 'no_disponible']).optional(),
+});
+export type IDataPerifoneoEstado = z.infer<typeof DataPerifoneoEstadoSchema>;
 
 /** Fase 3: botón J11 del NAC. El operador atiende con PERIFONEO_INICIAR modo 'llamada' e idSesion = idLlamada. */
-export interface IDataLlamadaSirena {
-  chipId?: string;
-  idLlamada: string;
+export const DataLlamadaSirenaSchema = z.object({
+  chipId: z.string().optional(),
+  idLlamada: z.string(),
+
   /** Solo en LLAMADA_CANCELADA: 'sin_respuesta' (60 s) o el vecino volvió a apretar */
-  motivo?: string;
-}
+  motivo: z.string().optional(),
+});
+export type IDataLlamadaSirena = z.infer<typeof DataLlamadaSirenaSchema>;
 
 /**
  * NAC → backend al apretar el botón de llamada. El backend crea la alerta de la sirena (o sigue con la que tiene
  * activa) y contesta con PERIFONEO_INICIAR modo `microfono`.
  */
-export interface IDataBotonLlamada {
-  chipId?: string;
-}
+export const DataBotonLlamadaSchema = z.object({
+  chipId: z.string().optional(),
+});
+export type IDataBotonLlamada = z.infer<typeof DataBotonLlamadaSchema>;
 
 /**
  * Plataforma → NAC32. Los dos campos son opcionales (el que no viene queda como estaba), pero tiene que venir al
@@ -460,105 +488,142 @@ export interface IDataBotonLlamada {
  * - volumenSirena: sirenas, pánico y audios grabados
  * - volumenVoz: perifoneo, salvo que PERIFONEO_INICIAR traiga su propio volumen
  */
-export interface IDataConfigurarVolumen {
-  chipId?: string;
-  volumenSirena?: number;
-  volumenVoz?: number;
-}
+export const DataConfigurarVolumenSchema = z.object({
+  chipId: z.string().optional(),
+  volumenSirena: z.number().optional(),
+  volumenVoz: z.number().optional(),
+});
+export type IDataConfigurarVolumen = z.infer<
+  typeof DataConfigurarVolumenSchema
+>;
 
 /**
  * NAC32 → plataforma (trama TCP 0x15): pulsación de un botón de pánico Bluetooth (KKM, los de `beacons`). Uno por
  * pulsación (la placa ignora la misma MAC 60 s); si lo escuchan varias sirenas llega uno de cada una. La plataforma
  * contesta con los comandos de control (ENCENDER_*_CONTROL) con chipIdControl = mac.
  */
-export interface IDataBotonBlePanico {
-  chipId?: string;
+export const DataBotonBlePanicoSchema = z.object({
+  chipId: z.string().optional(),
+
   /** 12 hex en mayúsculas, sin separadores */
-  mac: string;
+  mac: z.string(),
+
   /** dBm: qué tan cerca de la sirena está el botón */
-  rssi?: number;
-}
+  rssi: z.number().optional(),
+});
+export type IDataBotonBlePanico = z.infer<typeof DataBotonBlePanicoSchema>;
 
 /** NAC32 → plataforma (trama TCP 0x14): siempre con los dos valores que quedaron guardados (ya recortados a 0–100) */
-export interface IDataVolumenConfigurado {
-  chipId?: string;
-  volumenSirena: number;
-  volumenVoz: number;
-}
+export const DataVolumenConfiguradoSchema = z.object({
+  chipId: z.string().optional(),
+  volumenSirena: z.number(),
+  volumenVoz: z.number(),
+});
+export type IDataVolumenConfigurado = z.infer<
+  typeof DataVolumenConfiguradoSchema
+>;
 
-export interface IMensajeAuthSirena {
-  event: ETipoEventoSirena.AUTH_SIRENA;
-  data: IDataAuthSirena;
-}
+export const MensajeAuthSirenaSchema = z.object({
+  event: z.literal(ETipoEventoSirena.AUTH_SIRENA),
+  data: DataAuthSirenaSchema,
+});
+export type IMensajeAuthSirena = z.infer<typeof MensajeAuthSirenaSchema>;
 
-export interface IMensajeUbicacionSirena {
-  event: ETipoEventoSirena.UBICACION_SIRENA;
-  data: IDataUbicacionSirena;
-}
+export const MensajeUbicacionSirenaSchema = z.object({
+  event: z.literal(ETipoEventoSirena.UBICACION_SIRENA),
+  data: DataUbicacionSirenaSchema,
+});
+export type IMensajeUbicacionSirena = z.infer<
+  typeof MensajeUbicacionSirenaSchema
+>;
 
-export interface IMensajeBalizaSirena {
-  event: ETipoEventoSirena.ENCENDER_BALIZA | ETipoEventoSirena.APAGAR_BALIZA;
-  data: IDataBalizaSirena;
-}
+export const MensajeBalizaSirenaSchema = z.object({
+  event: z.union([
+    z.literal(ETipoEventoSirena.ENCENDER_BALIZA),
+    z.literal(ETipoEventoSirena.APAGAR_BALIZA),
+  ]),
+  data: DataBalizaSirenaSchema,
+});
+export type IMensajeBalizaSirena = z.infer<typeof MensajeBalizaSirenaSchema>;
 
-export interface IMensajeSonidoSirena {
-  event: ETipoEventoSirena.ENCENDER_SONIDO | ETipoEventoSirena.APAGAR_SONIDO;
-  data: IDataSonidoSirena;
-}
+export const MensajeSonidoSirenaSchema = z.object({
+  event: z.union([
+    z.literal(ETipoEventoSirena.ENCENDER_SONIDO),
+    z.literal(ETipoEventoSirena.APAGAR_SONIDO),
+  ]),
+  data: DataSonidoSirenaSchema,
+});
+export type IMensajeSonidoSirena = z.infer<typeof MensajeSonidoSirenaSchema>;
 
-export interface IMensajeBalizaSirenaOperador {
-  event:
-    | ETipoEventoSirena.ENCENDER_BALIZA_OPERADOR
-    | ETipoEventoSirena.APAGAR_BALIZA;
-  data: IDataBalizaSirenaOperador;
-}
+export const MensajeBalizaSirenaOperadorSchema = z.object({
+  event: z.union([
+    z.literal(ETipoEventoSirena.ENCENDER_BALIZA_OPERADOR),
+    z.literal(ETipoEventoSirena.APAGAR_BALIZA),
+  ]),
+  data: DataBalizaSirenaOperadorSchema,
+});
+export type IMensajeBalizaSirenaOperador = z.infer<
+  typeof MensajeBalizaSirenaOperadorSchema
+>;
 
-export interface IMensajeSonidoSirenaOperador {
-  event:
-    | ETipoEventoSirena.ENCENDER_SONIDO_OPERADOR
-    | ETipoEventoSirena.APAGAR_SONIDO;
-  data: IDataSonidoSirenaOperador;
-}
+export const MensajeSonidoSirenaOperadorSchema = z.object({
+  event: z.union([
+    z.literal(ETipoEventoSirena.ENCENDER_SONIDO_OPERADOR),
+    z.literal(ETipoEventoSirena.APAGAR_SONIDO),
+  ]),
+  data: DataSonidoSirenaOperadorSchema,
+});
+export type IMensajeSonidoSirenaOperador = z.infer<
+  typeof MensajeSonidoSirenaOperadorSchema
+>;
 
-export interface IMensajeAudioClienteSirena {
-  event: ETipoEventoSirena.AUDIO_CLIENTE;
-  data: IDataAudioClienteSirena;
-}
+export const MensajeAudioClienteSirenaSchema = z.object({
+  event: z.literal(ETipoEventoSirena.AUDIO_CLIENTE),
+  data: DataAudioClienteSirenaSchema,
+});
+export type IMensajeAudioClienteSirena = z.infer<
+  typeof MensajeAudioClienteSirenaSchema
+>;
 
-export interface IMensajeSirena {
-  event: TipoEventoMensajeSirena;
-  data:
-    | IDataBalizaSirena
-    | IDataSonidoSirena
-    | IDataActualizarFirmwareSirena
-    | IDataPerifoneoSirena
-    | IDataControlSirena
-    | IDataAudioClienteSirena
-    | IDataErrorSirena
-    | IDataPerifoneoEstado
-    | IDataLlamadaSirena
-    | IDataBotonLlamada
-    | IDataVolumenConfigurado
-    | IDataBotonBlePanico
-    | IDataBalizaSirenaOperador
-    | IDataSonidoSirenaOperador;
-}
+export const MensajeSirenaSchema = z.object({
+  event: TipoEventoMensajeSirenaSchema,
+  data: z.union([
+    DataBalizaSirenaSchema,
+    DataSonidoSirenaSchema,
+    DataActualizarFirmwareSirenaSchema,
+    DataPerifoneoSirenaSchema,
+    DataControlSirenaSchema,
+    DataAudioClienteSirenaSchema,
+    DataErrorSirenaSchema,
+    DataPerifoneoEstadoSchema,
+    DataLlamadaSirenaSchema,
+    DataBotonLlamadaSchema,
+    DataVolumenConfiguradoSchema,
+    DataBotonBlePanicoSchema,
+    DataBalizaSirenaOperadorSchema,
+    DataSonidoSirenaOperadorSchema,
+  ]),
+});
+export type IMensajeSirena = z.infer<typeof MensajeSirenaSchema>;
 
-export interface IComandoSirena {
-  event: TipoEventoComandoSirena;
-  data:
-    | IDataBalizaSirena
-    | IDataSonidoSirena
-    | IDataActualizarFirmwareSirena
-    | IDataPerifoneoSirena
-    | IDataControlSirena
-    | IDataAudioClienteSirena
-    | IDataPerifoneoIniciar
-    | IDataPerifoneoFin
-    | IDataPerifoneoTurno
-    | IDataConfigurarVolumen
-    | IDataBalizaSirenaOperador
-    | IDataSonidoSirenaOperador;
-}
+export const ComandoSirenaSchema = z.object({
+  event: TipoEventoComandoSirenaSchema,
+  data: z.union([
+    DataBalizaSirenaSchema,
+    DataSonidoSirenaSchema,
+    DataActualizarFirmwareSirenaSchema,
+    DataPerifoneoSirenaSchema,
+    DataControlSirenaSchema,
+    DataAudioClienteSirenaSchema,
+    DataPerifoneoIniciarSchema,
+    DataPerifoneoFinSchema,
+    DataPerifoneoTurnoSchema,
+    DataConfigurarVolumenSchema,
+    DataBalizaSirenaOperadorSchema,
+    DataSonidoSirenaOperadorSchema,
+  ]),
+});
+export type IComandoSirena = z.infer<typeof ComandoSirenaSchema>;
 
-export type TipoSirena = 'sirena' | 'totem' | 'sirena escolar';
+export const TipoSirenaSchema = z.enum(['sirena', 'totem', 'sirena escolar']);
+export type TipoSirena = z.infer<typeof TipoSirenaSchema>;
