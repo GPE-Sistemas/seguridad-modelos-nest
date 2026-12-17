@@ -409,7 +409,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -771,7 +774,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -1043,7 +1049,10 @@
           {
            "type": "number"
           }
-         ]
+         ],
+         "items": false,
+         "minItems": 2,
+         "maxItems": 2
         }
        }
       }
@@ -1626,7 +1635,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -1738,7 +1750,10 @@
            {
             "type": "number"
            }
-          ]
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
          }
         }
        }
@@ -3243,7 +3258,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -3384,7 +3402,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -3669,7 +3690,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -3947,7 +3971,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -4017,13 +4044,9 @@
      "type": "string"
     },
     "errorSd": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "string",
+      "null"
      ]
     },
     "errorActualizacion": {
@@ -4138,13 +4161,9 @@
      "type": "string"
     },
     "sexo": {
-     "anyOf": [
-      {
-       "type": "boolean"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "boolean",
+      "null"
      ]
     },
     "email": {
@@ -4221,7 +4240,10 @@
           {
            "type": "number"
           }
-         ]
+         ],
+         "items": false,
+         "minItems": 2,
+         "maxItems": 2
         }
        }
       }
@@ -4413,7 +4435,10 @@
           {
            "type": "number"
           }
-         ]
+         ],
+         "items": false,
+         "minItems": 2,
+         "maxItems": 2
         }
        }
       }
@@ -4700,7 +4725,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -4774,7 +4802,10 @@
            {
             "type": "number"
            }
-          ]
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
          }
         }
        }
@@ -5217,7 +5248,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -5272,7 +5306,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -5475,7 +5512,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -5608,7 +5648,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -5661,7 +5704,10 @@
           {
            "type": "number"
           }
-         ]
+         ],
+         "items": false,
+         "minItems": 2,
+         "maxItems": 2
         }
        }
       }
@@ -5756,7 +5802,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -5882,7 +5931,10 @@
           {
            "type": "number"
           }
-         ]
+         ],
+         "items": false,
+         "minItems": 2,
+         "maxItems": 2
         }
        }
       }
@@ -5935,7 +5987,10 @@
           {
            "type": "number"
           }
-         ]
+         ],
+         "items": false,
+         "minItems": 2,
+         "maxItems": 2
         }
        }
       }
@@ -6263,7 +6318,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -6352,7 +6410,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -6476,7 +6537,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -6863,7 +6927,10 @@
           {
            "type": "number"
           }
-         ]
+         ],
+         "items": false,
+         "minItems": 2,
+         "maxItems": 2
         }
        }
       }
@@ -7406,13 +7473,9 @@
      "type": "string"
     },
     "sexo": {
-     "anyOf": [
-      {
-       "type": "boolean"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "boolean",
+      "null"
      ]
     },
     "email": {
@@ -7640,7 +7703,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -7740,7 +7806,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -7811,7 +7880,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -8247,7 +8319,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -8553,7 +8628,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -8642,7 +8720,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -8990,7 +9071,10 @@
           {
            "type": "number"
           }
-         ]
+         ],
+         "items": false,
+         "minItems": 2,
+         "maxItems": 2
         }
        }
       }
@@ -9178,7 +9262,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -9400,7 +9487,10 @@
           {
            "type": "number"
           }
-         ]
+         ],
+         "items": false,
+         "minItems": 2,
+         "maxItems": 2
         }
        }
       }
@@ -9498,7 +9588,10 @@
           {
            "type": "number"
           }
-         ]
+         ],
+         "items": false,
+         "minItems": 2,
+         "maxItems": 2
         }
        }
       }
@@ -10281,7 +10374,10 @@
           {
            "type": "number"
           }
-         ]
+         ],
+         "items": false,
+         "minItems": 2,
+         "maxItems": 2
         }
        }
       }
@@ -10415,7 +10511,10 @@
           {
            "type": "number"
           }
-         ]
+         ],
+         "items": false,
+         "minItems": 2,
+         "maxItems": 2
         },
         {
          "type": "array",
@@ -10428,7 +10527,10 @@
            {
             "type": "number"
            }
-          ]
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
          }
         }
        ]
@@ -10800,7 +10902,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -10903,7 +11008,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -10942,23 +11050,15 @@
    "type": "object",
    "properties": {
     "page": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "number"
-      }
+     "type": [
+      "string",
+      "number"
      ]
     },
     "limit": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "number"
-      }
+     "type": [
+      "string",
+      "number"
      ]
     },
     "sort": {
@@ -10988,13 +11088,9 @@
      "type": "string"
     },
     "anio": {
-     "anyOf": [
-      {
-       "type": "number"
-      },
-      {
-       "type": "string"
-      }
+     "type": [
+      "number",
+      "string"
      ]
     },
     "timezone": {
@@ -11078,13 +11174,9 @@
      "type": "string"
     },
     "idCategoriaNueva": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "string",
+      "null"
      ]
     },
     "idUsuario": {
@@ -11344,23 +11436,15 @@
    "type": "object",
    "properties": {
     "idCategoria": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "string",
+      "null"
      ]
     },
     "idBoton": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "string",
+      "null"
      ]
     }
    },
@@ -11469,13 +11553,9 @@
      "type": "string"
     },
     "idCategoriaReemplazo": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "string",
+      "null"
      ]
     }
    },
@@ -11494,13 +11574,9 @@
      "type": "string"
     },
     "idCategoriaReemplazo": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "string",
+      "null"
      ]
     }
    },
@@ -11548,7 +11624,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -12345,7 +12424,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -12426,13 +12508,9 @@
     },
     "errorSd": {
      "x-bson": "date",
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "string",
+      "null"
      ]
     },
     "errorActualizacion": {
@@ -13234,23 +13312,15 @@
      "type": "boolean"
     },
     "idCategoriaMonitoreo": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "string",
+      "null"
      ]
     },
     "idBotonMonitoreo": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "string",
+      "null"
      ]
     },
     "estadoActual": {
@@ -13366,7 +13436,10 @@
           {
            "type": "number"
           }
-         ]
+         ],
+         "items": false,
+         "minItems": 2,
+         "maxItems": 2
         }
        }
       }
@@ -13653,7 +13726,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -13727,7 +13803,10 @@
            {
             "type": "number"
            }
-          ]
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
          }
         }
        }
@@ -13914,7 +13993,10 @@
            {
             "type": "number"
            }
-          ]
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
          }
         }
        }
@@ -14371,7 +14453,10 @@
           {
            "type": "number"
           }
-         ]
+         ],
+         "items": false,
+         "minItems": 2,
+         "maxItems": 2
         },
         {
          "type": "array",
@@ -14384,7 +14469,10 @@
            {
             "type": "number"
            }
-          ]
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
          }
         }
        ]
@@ -14443,7 +14531,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -14498,7 +14589,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -14602,7 +14696,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -14752,7 +14849,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -14809,7 +14909,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -14889,7 +14992,10 @@
           {
            "type": "number"
           }
-         ]
+         ],
+         "items": false,
+         "minItems": 2,
+         "maxItems": 2
         }
        }
       }
@@ -14984,7 +15090,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -15105,7 +15214,10 @@
           {
            "type": "number"
           }
-         ]
+         ],
+         "items": false,
+         "minItems": 2,
+         "maxItems": 2
         }
        }
       }
@@ -15158,7 +15270,10 @@
           {
            "type": "number"
           }
-         ]
+         ],
+         "items": false,
+         "minItems": 2,
+         "maxItems": 2
         }
        }
       }
@@ -15446,7 +15561,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -15535,7 +15653,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -15659,7 +15780,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -15804,7 +15928,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -15877,13 +16004,9 @@
      "type": "string"
     },
     "errorSd": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "string",
+      "null"
      ]
     },
     "errorActualizacion": {
@@ -16116,13 +16239,9 @@
      "type": "string"
     },
     "sexo": {
-     "anyOf": [
-      {
-       "type": "boolean"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "boolean",
+      "null"
      ]
     },
     "email": {
@@ -16278,7 +16397,10 @@
           {
            "type": "number"
           }
-         ]
+         ],
+         "items": false,
+         "minItems": 2,
+         "maxItems": 2
         }
        }
       }
@@ -16326,7 +16448,10 @@
           {
            "type": "number"
           }
-         ]
+         ],
+         "items": false,
+         "minItems": 2,
+         "maxItems": 2
         }
        }
       }
@@ -16584,13 +16709,9 @@
      "type": "string"
     },
     "sexo": {
-     "anyOf": [
-      {
-       "type": "boolean"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "boolean",
+      "null"
      ]
     },
     "email": {
@@ -16821,7 +16942,10 @@
           {
            "type": "number"
           }
-         ]
+         ],
+         "items": false,
+         "minItems": 2,
+         "maxItems": 2
         }
        }
       }
@@ -16883,7 +17007,10 @@
           {
            "type": "number"
           }
-         ]
+         ],
+         "items": false,
+         "minItems": 2,
+         "maxItems": 2
         }
        }
       }
