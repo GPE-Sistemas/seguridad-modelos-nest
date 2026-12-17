@@ -25,7 +25,7 @@ abajo es lo propio de este repo.
   resuelve (es `.ts`). Hoy ninguno lo hace. Las webs Angular sí pueden porque
   su bundler compila el fuente. Si una API necesita un schema en runtime, hay
   que resolverlo antes (paquete compilado o `paths`), no importarlo y ver qué pasa.
-- `zod` va **fijado exacto** (`4.4.3`, la misma versión que `gestion-modelos`).
+- `zod` va **fijado exacto** (`4.6.7`; `gestion-modelos` se actualiza aparte, en GPE-328).
   Cambiarla es un cambio de dependencia de todas las APIs y webs: chequeo de
   supply-chain y versión con más de 7 días.
 
