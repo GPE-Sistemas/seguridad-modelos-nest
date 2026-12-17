@@ -1,4 +1,5 @@
-import { IUpdateCliente } from '../cliente';
+import { z } from 'zod';
+import { UpdateClienteSchema } from '../cliente';
 
 /**
  * Contratos para **consultar el uso de una categoría y reemplazarla** antes de sacarla de
@@ -51,83 +52,108 @@ import { IUpdateCliente } from '../cliente';
  * - `sinVencimiento`: `hasta` ausente (o no convertible a fecha). Tampoco se aplica en runtime,
  *   pero la referencia existe en el documento y hay que limpiarla para no dejar huérfanos.
  */
-export type EstadoCategoriaVecino = 'vigente' | 'vencida' | 'sinVencimiento';
+export const EstadoCategoriaVecinoSchema = z.enum([
+  'vigente',
+  'vencida',
+  'sinVencimiento',
+]);
+export type EstadoCategoriaVecino = z.infer<typeof EstadoCategoriaVecinoSchema>;
 
 /** Categoría ofrecible como reemplazo, con lo mínimo para mostrarla en un `select`. */
-export interface IOpcionReemplazo {
-  idCategoria: string;
-  nombre?: string;
-  variante?: string;
-}
+export const OpcionReemplazoSchema = z.object({
+  idCategoria: z.string(),
+  nombre: z.string().optional(),
+  variante: z.string().optional(),
+});
+export type IOpcionReemplazo = z.infer<typeof OpcionReemplazoSchema>;
 
 /** Conteo de vecinos de un cliente, abierto por estado de vigencia. */
-export interface IVecinosPorEstado {
+export const VecinosPorEstadoSchema = z.object({
   /** Exigen reemplazo. */
-  vigentes: number;
+  vigentes: z.number(),
+
   /** Se limpian. */
-  vencidos: number;
+  vencidos: z.number(),
+
   /** Se limpian. */
-  sinVencimiento: number;
-}
+  sinVencimiento: z.number(),
+});
+export type IVecinosPorEstado = z.infer<typeof VecinosPorEstadoSchema>;
 
 /** Uso de UNA categoría dentro de UN cliente. */
-export interface IUsoCategoriaPorCliente {
-  idCliente: string;
-  nombreCliente?: string;
+export const UsoCategoriaPorClienteSchema = z.object({
+  idCliente: z.string(),
+  nombreCliente: z.string().optional(),
+
   /** La categoría figura en `ICliente.categorias[]` de este cliente. */
-  asignadaAlCliente: boolean;
-  vecinos: IVecinosPorEstado;
+  asignadaAlCliente: z.boolean(),
+  vecinos: VecinosPorEstadoSchema,
+
   /** Es la `ICliente.idCategoriaDefault` de este cliente. */
-  esDefault: boolean;
+  esDefault: z.boolean(),
+
   /** Cuántos rangos de `ICliente.categoriasDefault[]` (por edad) la referencian. */
-  rangosPorEdad: number;
+  rangosPorEdad: z.number(),
+
   /** Cuántas `IConfiguracionLocalidadCategoria` activas de este cliente la referencian. */
-  localidades: number;
+  localidades: z.number(),
+
   /**
    * Categorías de ESTE cliente que pueden reemplazarla. Excluye la categoría en cuestión.
    * Vacío significa que el cliente no tiene alternativa: hay que asignarle otra antes de poder
    * dar de baja ésta.
    */
-  reemplazosPosibles: IOpcionReemplazo[];
-}
+  reemplazosPosibles: z.array(OpcionReemplazoSchema),
+});
+export type IUsoCategoriaPorCliente = z.infer<
+  typeof UsoCategoriaPorClienteSchema
+>;
 
 /**
  * Respuesta de `GET /categorias/:id/uso`. Alimenta el diálogo de borrado: una fila por cliente,
  * cada una con su propio `select` de reemplazo.
  */
-export interface IUsoCategoria {
-  idCategoria: string;
-  nombre?: string;
-  variante?: string;
+export const UsoCategoriaSchema = z.object({
+  idCategoria: z.string(),
+  nombre: z.string().optional(),
+  variante: z.string().optional(),
+
   /** No la usa ningún cliente ni ningún vecino: se puede borrar sin reemplazos. */
-  sinUso: boolean;
+  sinUso: z.boolean(),
+
   /** Suma de `vecinos.vigentes` de todos los clientes. */
-  totalVecinosVigentes: number;
-  clientes: IUsoCategoriaPorCliente[];
-}
+  totalVecinosVigentes: z.number(),
+  clientes: z.array(UsoCategoriaPorClienteSchema),
+});
+export type IUsoCategoria = z.infer<typeof UsoCategoriaSchema>;
 
 /** Uso de UNA categoría del cliente que se está editando. */
-export interface IUsoCategoriaEnCliente {
-  idCategoria: string;
-  nombre?: string;
-  variante?: string;
-  vecinos: IVecinosPorEstado;
-  esDefault: boolean;
-  rangosPorEdad: number;
-  localidades: number;
-}
+export const UsoCategoriaEnClienteSchema = z.object({
+  idCategoria: z.string(),
+  nombre: z.string().optional(),
+  variante: z.string().optional(),
+  vecinos: VecinosPorEstadoSchema,
+  esDefault: z.boolean(),
+  rangosPorEdad: z.number(),
+  localidades: z.number(),
+});
+export type IUsoCategoriaEnCliente = z.infer<
+  typeof UsoCategoriaEnClienteSchema
+>;
 
 /**
  * Respuesta de `GET /clientes/:id/uso-categorias`. Una sola llamada devuelve el uso de TODAS las
  * categorías del cliente, para mostrar el contador al lado de cada una en la pestaña Categorías
  * y para armar el diálogo de "quitar" sin pedir un request por categoría.
  */
-export interface IUsoCategoriasCliente {
-  idCliente: string;
+export const UsoCategoriasClienteSchema = z.object({
+  idCliente: z.string(),
+
   /** Total de `IConfigVecino` del cliente, tengan o no categoría. */
-  totalVecinos: number;
-  categorias: IUsoCategoriaEnCliente[];
-}
+  totalVecinos: z.number(),
+  categorias: z.array(UsoCategoriaEnClienteSchema),
+});
+export type IUsoCategoriasCliente = z.infer<typeof UsoCategoriasClienteSchema>;
 
 /**
  * Reemplazo elegido para los vecinos de UN cliente, al **borrar** una categoría.
@@ -135,10 +161,11 @@ export interface IUsoCategoriasCliente {
  * `idCategoriaReemplazo` en `null` es una opción válida y explícita: los vecinos quedan sin
  * categoría y pasan a usar la `categoriaDefault` del cliente.
  */
-export interface IReemplazoCategoria {
-  idCliente: string;
-  idCategoriaReemplazo: string | null;
-}
+export const ReemplazoCategoriaSchema = z.object({
+  idCliente: z.string(),
+  idCategoriaReemplazo: z.union([z.string(), z.null()]),
+});
+export type IReemplazoCategoria = z.infer<typeof ReemplazoCategoriaSchema>;
 
 /**
  * Body de `POST /categorias/:id/eliminar`.
@@ -150,9 +177,12 @@ export interface IReemplazoCategoria {
  * falta alguno, o si un `idCategoriaReemplazo` no pertenece a `cliente.categorias[]` de su
  * propio cliente, la operación se rechaza entera.
  */
-export interface IEliminarCategoriaInput {
-  reemplazos: IReemplazoCategoria[];
-}
+export const EliminarCategoriaInputSchema = z.object({
+  reemplazos: z.array(ReemplazoCategoriaSchema),
+});
+export type IEliminarCategoriaInput = z.infer<
+  typeof EliminarCategoriaInputSchema
+>;
 
 /**
  * Reemplazo elegido al **quitar** una categoría de un cliente (sin borrarla: la categoría sigue
@@ -161,12 +191,16 @@ export interface IEliminarCategoriaInput {
  * A diferencia de {@link IReemplazoCategoria}, acá el cliente ya está fijado por la ruta, y lo
  * que varía es qué categoría se saca.
  */
-export interface IReemplazoCategoriaCliente {
+export const ReemplazoCategoriaClienteSchema = z.object({
   /** La categoría que se saca de `cliente.categorias[]`. */
-  idCategoria: string;
+  idCategoria: z.string(),
+
   /** `null` = los vecinos pasan a usar la `categoriaDefault` del cliente. */
-  idCategoriaReemplazo: string | null;
-}
+  idCategoriaReemplazo: z.union([z.string(), z.null()]),
+});
+export type IReemplazoCategoriaCliente = z.infer<
+  typeof ReemplazoCategoriaClienteSchema
+>;
 
 /**
  * Body de `PUT /clientes/:id` cuando el update saca categorías del cliente.
@@ -179,9 +213,12 @@ export interface IReemplazoCategoriaCliente {
  * en este mismo body), no al viejo: si no, el reemplazo quedaría apuntando a una categoría que
  * el cliente tampoco va a tener.
  */
-export interface IUpdateClienteConReemplazos extends IUpdateCliente {
-  reemplazosCategorias?: IReemplazoCategoriaCliente[];
-}
+export const UpdateClienteConReemplazosSchema = UpdateClienteSchema.extend({
+  reemplazosCategorias: z.array(ReemplazoCategoriaClienteSchema).optional(),
+});
+export type IUpdateClienteConReemplazos = z.infer<
+  typeof UpdateClienteConReemplazosSchema
+>;
 
 /**
  * Body de `PUT /configvecinos/reasignar-categoria` (API de datos).
@@ -190,55 +227,70 @@ export interface IUpdateClienteConReemplazos extends IUpdateCliente {
  * objeto entero y pisaría `desde`, `hasta` e `idsArchivosVecino`. Acá el `$set` es de claves
  * anidadas puntuales, así que el vencimiento del vecino se conserva.
  */
-export interface IReasignarCategoriaInput {
-  idCliente: string;
+export const ReasignarCategoriaInputSchema = z.object({
+  idCliente: z.string(),
+
   /** Categoría que se está sacando de circulación. */
-  idCategoriaVieja: string;
+  idCategoriaVieja: z.string(),
+
   /**
    * Categoría destino. En `null` se hace `$unset` de `configVecino.categoria` completo, y el
    * vecino pasa a la `categoriaDefault` del cliente.
    */
-  idCategoriaNueva: string | null;
+  idCategoriaNueva: z.union([z.string(), z.null()]),
+
   /** Queda en `categoria.idUsuario`: deja registrado quién ejecutó la reasignación. */
-  idUsuario: string;
+  idUsuario: z.string(),
+
   /**
    * `true`  → sólo las asignaciones vigentes (`hasta` futuro): es la reasignación propiamente
    *           dicha, y preserva `desde` / `hasta`.
    * `false` → las vencidas y las que no tienen `hasta`: es la limpieza, y va siempre con
    *           `idCategoriaNueva: null`.
    */
-  soloVigentes: boolean;
-}
+  soloVigentes: z.boolean(),
+});
+export type IReasignarCategoriaInput = z.infer<
+  typeof ReasignarCategoriaInputSchema
+>;
 
 /** Resultado de {@link IReasignarCategoriaInput}, para poder verificar que no faltó ninguno. */
-export interface IResultadoReasignacion {
+export const ResultadoReasignacionSchema = z.object({
   /** Documentos que matchearon el filtro. */
-  coincidencias: number;
+  coincidencias: z.number(),
+
   /** Documentos efectivamente modificados. */
-  modificados: number;
-}
+  modificados: z.number(),
+});
+export type IResultadoReasignacion = z.infer<
+  typeof ResultadoReasignacionSchema
+>;
 
 /**
  * Un motivo concreto por el que una categoría no se puede dar de baja todavía. El front lo usa
  * para armar el diálogo de reemplazo directamente desde el error, sin volver a consultar.
  */
-export interface IConflictoReemplazoCategoria {
-  idCategoria: string;
-  nombre?: string;
-  variante?: string;
-  idCliente: string;
-  nombreCliente?: string;
-  vecinosVigentes: number;
-  reemplazosPosibles: IOpcionReemplazo[];
-}
+export const ConflictoReemplazoCategoriaSchema = z.object({
+  idCategoria: z.string(),
+  nombre: z.string().optional(),
+  variante: z.string().optional(),
+  idCliente: z.string(),
+  nombreCliente: z.string().optional(),
+  vecinosVigentes: z.number(),
+  reemplazosPosibles: z.array(OpcionReemplazoSchema),
+});
+export type IConflictoReemplazoCategoria = z.infer<
+  typeof ConflictoReemplazoCategoriaSchema
+>;
 
 /**
  * Cuerpo del `409 Conflict` que devuelven tanto `POST /categorias/:id/eliminar` como
  * `PUT /clientes/:id`, cuando falta resolver algún reemplazo.
  */
-export interface IErrorCategoriaEnUso {
-  mensaje: string;
-  conflictos: IConflictoReemplazoCategoria[];
+export const ErrorCategoriaEnUsoSchema = z.object({
+  mensaje: z.string(),
+  conflictos: z.array(ConflictoReemplazoCategoriaSchema),
+
   /**
    * `true` cuando el problema es que el cliente se quedaría sin ninguna categoría: en ese caso
    * no alcanza con elegir un reemplazo, hay que asignarle otra categoría antes.
@@ -247,5 +299,6 @@ export interface IErrorCategoriaEnUso {
    * `seguridad-boton-nest` agota sus tres fallbacks y tira `NotAcceptableException`, así que los
    * vecinos de ese cliente no pueden emitir alertas.
    */
-  clienteQuedariaSinCategorias?: boolean;
-}
+  clienteQuedariaSinCategorias: z.boolean().optional(),
+});
+export type IErrorCategoriaEnUso = z.infer<typeof ErrorCategoriaEnUsoSchema>;

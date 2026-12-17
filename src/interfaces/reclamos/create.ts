@@ -1,5 +1,10 @@
-import { IReclamo } from "./schema";
+import { z } from 'zod';
+import { ReclamoSchema } from './schema';
 
-type Omitir = "_id" | "vecino" | "cliente" | "fechaCreacion";
-
-export interface ICreateReclamo extends Omit<Partial<IReclamo>, Omitir> {}
+export const CreateReclamoSchema = ReclamoSchema.partial().omit({
+  _id: true,
+  vecino: true,
+  fechaCreacion: true,
+  cliente: true,
+});
+export type ICreateReclamo = z.infer<typeof CreateReclamoSchema>;

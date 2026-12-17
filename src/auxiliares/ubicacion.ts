@@ -1,11 +1,15 @@
-import { ICoordenadas } from "./coordenadas";
+import { z } from 'zod';
+import { CoordenadasSchema } from './coordenadas';
 
-export type IPoligono = ICoordenadas[];
+export const PoligonoSchema = z.array(CoordenadasSchema);
+export type IPoligono = z.infer<typeof PoligonoSchema>;
 
-export type IPolyline = ICoordenadas[];
+export const PolylineSchema = z.array(CoordenadasSchema);
+export type IPolyline = z.infer<typeof PolylineSchema>;
 
-export interface IUbicacion {
-  poligono: IPoligono;
-  centro?: ICoordenadas;
-  superficie?: number;
-}
+export const UbicacionSchema = z.object({
+  poligono: PoligonoSchema,
+  centro: CoordenadasSchema.optional(),
+  superficie: z.number().optional(),
+});
+export type IUbicacion = z.infer<typeof UbicacionSchema>;

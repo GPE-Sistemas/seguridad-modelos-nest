@@ -1,2 +1,2 @@
-export * from "./auxiliares";
-export * from "./interfaces";
+export * from './auxiliares';
+export * from './interfaces';

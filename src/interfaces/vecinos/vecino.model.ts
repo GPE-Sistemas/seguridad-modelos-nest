@@ -1,3 +1,4 @@
+import { z } from 'zod';
 /**
  * @deprecated La colección `vecinos` está deprecada: la identidad del vecino es `IConfigVecino`
  * (una config por persona y cliente). No crear ni actualizar vecinos; leer de
@@ -23,6 +24,34 @@
  * - `importado`       → `IConfigVecino.importado`
  * - `dniEscaneado`    → `IConfigVecino.dniEscaneado`
  */
+export const VecinoSchema = z
+  .object({
+    _id: z.string().optional().meta({ 'x-bson': 'objectId' }),
+
+    // IVECINO DE VERDAD
+    nombre: z.string().optional(),
+    dni: z.string().optional(),
+    sexo: z.union([z.boolean(), z.null()]).optional(),
+    email: z.string().optional(),
+    pais: z.string().optional(),
+    telefono: z.string().optional(),
+    fechaNacimiento: z.string().optional().meta({ 'x-bson': 'date' }),
+    idsCliente: z
+      .array(z.string())
+      .optional()
+      .meta({ 'x-bson': 'objectId', 'x-ref': 'ClienteSchema' }),
+
+    // Quizás
+    activo: z.boolean().optional(),
+    fechaCreacion: z.string().optional().meta({ 'x-bson': 'date' }),
+    creadoPorAdmin: z.boolean().optional(),
+    importado: z.boolean().optional(),
+    dniEscaneado: z.boolean().optional(),
+  })
+  .meta({ 'x-collection': 'vecinos' });
+
+// Entidad: tipo escrito a mano, con la misma forma que el schema (ver
+// CLAUDE.md §2). `npm run check:paridad` verifica que coincidan.
 export interface IVecino {
   _id?: string;
   // IVECINO DE VERDAD
@@ -42,19 +71,17 @@ export interface IVecino {
   dniEscaneado?: boolean;
 }
 
-type OmitirCreate = '_id';
-
 /**
  * @deprecated usar `ICreateConfigVecino` (la colección vecinos no se escribe más).
  */
-export interface ICrearVecino extends Omit<Partial<IVecino>, OmitirCreate> {}
-
-type OmitirUpdate = '_id';
+export const CrearVecinoSchema = VecinoSchema.partial().omit({ _id: true });
+export type ICrearVecino = z.infer<typeof CrearVecinoSchema>;
 
 /**
  * @deprecated usar `IUpdateConfigVecino` (la colección vecinos no se escribe más).
  */
-export interface IUpdateVecino extends Omit<Partial<IVecino>, OmitirUpdate> {}
+export const UpdateVecinoSchema = VecinoSchema.partial().omit({ _id: true });
+export type IUpdateVecino = z.infer<typeof UpdateVecinoSchema>;
 
 /**
  * Re-export por compatibilidad: `GeoJSONType` vive ahora en `auxiliares/coordenadas`.

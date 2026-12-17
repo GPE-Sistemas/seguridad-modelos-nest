@@ -1,8 +1,11 @@
-export interface ICrearMensaje {
-  texto: string;
-  idCliente?: string;
-}
+import { z } from 'zod';
+export const CrearMensajeSchema = z.object({
+  texto: z.string(),
+  idCliente: z.string().optional(),
+});
+export type ICrearMensaje = z.infer<typeof CrearMensajeSchema>;
 
-export interface IUpdateMensaje {
-  texto?: string;
-}
+export const UpdateMensajeSchema = z.object({
+  texto: z.string().optional(),
+});
+export type IUpdateMensaje = z.infer<typeof UpdateMensajeSchema>;

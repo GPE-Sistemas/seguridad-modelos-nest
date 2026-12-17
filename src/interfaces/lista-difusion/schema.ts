@@ -1,3 +1,5 @@
+import { z } from 'zod';
+import { CoordenadasSchema } from '../../auxiliares/coordenadas';
 import { ICoordenadas } from '../../auxiliares/coordenadas';
 import { IBarrio } from '../barrio';
 import { ICliente } from '../cliente';
@@ -46,6 +48,116 @@ import { ILocalidad } from '../localidades/schema';
  * recibiendo. Resolver al enviar mantiene la lista siempre al día; el costo es una query por
  * envío, que es lo mismo que ya hacen los envíos por Localidades y Barrios.
  */
+export const ListaDifusionSchema = z
+  .object({
+    _id: z.string().optional().meta({ 'x-bson': 'objectId' }),
+    idCliente: z
+      .string()
+      .optional()
+      .meta({ 'x-bson': 'objectId', 'x-ref': 'ClienteSchema' }),
+    nombre: z.string().optional(),
+    descripcion: z.string().optional(),
+
+    /** Una lista inactiva no se ofrece al enviar, pero conserva sus criterios. */
+    activa: z.boolean().optional(),
+    fechaCreacion: z.string().optional(),
+
+    // ─── Criterios ────────────────────────────────────────────────────────────────
+
+    /** Vecinos elegidos a mano, por `_id` de configvecino. */
+    idsConfigVecinos: z
+      .array(z.string())
+      .optional()
+      .meta({ 'x-bson': 'objectId', 'x-ref': 'ConfigVecinoSchema' }),
+    idsLocalidades: z
+      .array(z.string())
+      .optional()
+      .meta({ 'x-bson': 'objectId', 'x-ref': 'LocalidadSchema' }),
+    idsBarrios: z
+      .array(z.string())
+      .optional()
+      .meta({ 'x-bson': 'objectId', 'x-ref': 'BarrioSchema' }),
+
+    /**
+     * Polígono propio dibujado en el mapa, para zonas que no coinciden con ninguna localidad ni
+     * barrio. Misma forma que `IZona` / `IGrupo`, así el editor de polígonos del front sirve tal
+     * cual: `coordenadas` es lo que edita la UI y `geojson` lo que consulta Mongo.
+     *
+     * A diferencia de los grupos geográficos, **puede solaparse** con otras listas y con
+     * cualquier otra superficie: un vecino alcanzado por dos listas recibe una sola
+     * notificación, porque el envío deduplica por configvecino.
+     */
+    coordenadas: z
+      .array(CoordenadasSchema)
+      .optional()
+      .meta({ 'x-bson': 'mixed' }),
+    geojson: z
+      .object({
+        type: z.literal('Polygon'),
+        coordinates: z.array(z.array(z.tuple([z.number(), z.number()]))),
+      })
+      .optional()
+      .meta({ 'x-bson': 'mixed' }),
+
+    /**
+     * Excluidos explícitos, por `_id` de configvecino. Se aplican **después** de los criterios:
+     * sirven para "todo el barrio menos estos".
+     */
+    idsConfigVecinosExcluidos: z
+      .array(z.string())
+      .optional()
+      .meta({ 'x-bson': 'objectId', 'x-ref': 'ConfigVecinoSchema' }),
+
+    // ─── Virtuals ─────────────────────────────────────────────────────────────────
+    cliente: z
+      .custom<ICliente>()
+      .optional()
+      .meta({
+        'x-populate': {
+          ref: 'ClienteSchema',
+          localField: 'idCliente',
+          foreignField: '_id',
+          justOne: true,
+        },
+      }),
+    localidades: z
+      .array(z.custom<ILocalidad>())
+      .optional()
+      .meta({
+        'x-populate': {
+          ref: 'LocalidadSchema',
+          localField: 'idsLocalidades',
+          foreignField: '_id',
+          justOne: false,
+        },
+      }),
+    barrios: z
+      .array(z.custom<IBarrio>())
+      .optional()
+      .meta({
+        'x-populate': {
+          ref: 'BarrioSchema',
+          localField: 'idsBarrios',
+          foreignField: '_id',
+          justOne: false,
+        },
+      }),
+    configVecinos: z
+      .array(z.custom<IConfigVecino>())
+      .optional()
+      .meta({
+        'x-populate': {
+          ref: 'ConfigVecinoSchema',
+          localField: 'idsConfigVecinos',
+          foreignField: '_id',
+          justOne: false,
+        },
+      }),
+  })
+  .meta({ 'x-collection': 'listadifusions' });
+
+// Entidad: tipo escrito a mano, con la misma forma que el schema (ver
+// CLAUDE.md §2). `npm run check:paridad` verifica que coincidan.
 export interface IListaDifusion {
   _id?: string;
   idCliente?: string;
@@ -94,18 +206,23 @@ export interface IListaDifusion {
   configVecinos?: IConfigVecino[];
 }
 
-type OmitirCreate =
-  | '_id'
-  | 'cliente'
-  | 'localidades'
-  | 'barrios'
-  | 'configVecinos'
-  | 'fechaCreacion';
+export const CreateListaDifusionSchema = ListaDifusionSchema.partial().omit({
+  _id: true,
+  fechaCreacion: true,
+  cliente: true,
+  localidades: true,
+  barrios: true,
+  configVecinos: true,
+});
+export type ICreateListaDifusion = z.infer<typeof CreateListaDifusionSchema>;
 
-export interface ICreateListaDifusion
-  extends Omit<Partial<IListaDifusion>, OmitirCreate> {}
-
-type OmitirUpdate = OmitirCreate | 'idCliente';
-
-export interface IUpdateListaDifusion
-  extends Omit<Partial<IListaDifusion>, OmitirUpdate> {}
+export const UpdateListaDifusionSchema = ListaDifusionSchema.partial().omit({
+  _id: true,
+  idCliente: true,
+  fechaCreacion: true,
+  cliente: true,
+  localidades: true,
+  barrios: true,
+  configVecinos: true,
+});
+export type IUpdateListaDifusion = z.infer<typeof UpdateListaDifusionSchema>;

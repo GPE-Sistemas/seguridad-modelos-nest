@@ -1,12 +1,25 @@
-export interface IQueryParam {
-  page?: string | number;
-  limit?: string | number;
-  sort?: string;
-  filter?: string;
-  populate?: string;
-  select?: string;
-  [key: string]: any;
-}
+import { z } from 'zod';
+export const QueryParamSchema = z
+  .object({
+    page: z.union([z.string(), z.number()]).optional(),
+    limit: z.union([z.string(), z.number()]).optional(),
+    sort: z.string().optional(),
+    filter: z.string().optional(),
+    populate: z.string().optional(),
+    select: z.string().optional(),
+  })
+  .catchall(z.any());
+export type IQueryParam = z.infer<typeof QueryParamSchema>;
+export const PopulateSchema = z
+  .object({
+    path: z.string().optional(),
+    select: z.string().optional(),
+    populate: z.custom<IPopulate>().optional(),
+  })
+  .catchall(z.any());
+
+// Entidad: tipo escrito a mano, con la misma forma que el schema (ver
+// CLAUDE.md §2). `npm run check:paridad` verifica que coincidan.
 export interface IPopulate {
   path?: string;
   select?: string;
