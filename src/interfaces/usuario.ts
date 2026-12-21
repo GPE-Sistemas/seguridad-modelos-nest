@@ -61,6 +61,9 @@ export const ConfigUsuarioSchema = z.object({
       // Alertas por localidad
       alertasPorLocalidad: z.boolean().optional(),
 
+      // Vecinos registrados por categoría
+      vecinosPorCategoria: z.boolean().optional(),
+
       // Sirenas por localidad
       sirenasPorLocalidad: z.boolean().optional(),
 

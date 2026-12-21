@@ -2557,6 +2557,9 @@
       "alertasPorLocalidad": {
        "type": "boolean"
       },
+      "vecinosPorCategoria": {
+       "type": "boolean"
+      },
       "sirenasPorLocalidad": {
        "type": "boolean"
       },
