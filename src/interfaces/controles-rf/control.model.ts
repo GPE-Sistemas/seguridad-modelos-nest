@@ -24,6 +24,11 @@ export const ControlSchema = z
       .optional()
       .meta({ 'x-bson': 'objectId', 'x-ref': 'ConfigVecinoSchema' }),
     baneado: z.boolean().optional(),
+    /**
+     * Cuándo se vinculó el control a su vecino actual. Se escribe al asignar, se limpia al
+     * desasignar y falta en los controles vinculados antes de que existiera el dato.
+     */
+    fechaVinculacion: z.string().optional().meta({ 'x-bson': 'date' }),
 
     // Virtuals
     cliente: z
@@ -81,6 +86,11 @@ export interface IControl {
   idVecino?: string;
   idConfigVecino?: string;
   baneado?: boolean;
+  /**
+   * Cuándo se vinculó el control a su vecino actual. Se escribe al asignar, se limpia al
+   * desasignar y falta en los controles vinculados antes de que existiera el dato.
+   */
+  fechaVinculacion?: string;
 
   // Virtuals
   cliente?: ICliente;

@@ -8,6 +8,7 @@ import { ConfigNotificacionSchema } from './vecinos/config-notificaciones';
 import { DireccionV2Schema } from '../auxiliares/direccionV2';
 import { IBarrio } from './barrio';
 import { ICliente } from './cliente';
+import type { IControl } from './controles-rf/control.model';
 import { IGrupo } from './grupo';
 import { ILocalidad } from './localidades/schema';
 import { ICategoriaVecino } from './vecinos/categoria-vecino.model';
@@ -172,6 +173,17 @@ export const ConfigVecinoSchema = z
           justOne: true,
         },
       }),
+    controles: z
+      .array(z.custom<IControl>())
+      .optional()
+      .meta({
+        'x-populate': {
+          ref: 'ControlSchema',
+          localField: '_id',
+          foreignField: 'idConfigVecino',
+          justOne: false,
+        },
+      }),
   })
   .meta({ 'x-collection': 'configvecinos' });
 
@@ -236,6 +248,7 @@ export interface IConfigVecino {
    */
   vecino?: IVecino;
   grupo?: IGrupo;
+  controles?: IControl[];
 }
 
 export const CreateConfigVecinoSchema = ConfigVecinoSchema.partial().omit({
@@ -243,6 +256,7 @@ export const CreateConfigVecinoSchema = ConfigVecinoSchema.partial().omit({
   vecino: true,
   cliente: true,
   grupo: true,
+  controles: true,
 });
 export type ICreateConfigVecino = z.infer<typeof CreateConfigVecinoSchema>;
 
@@ -253,6 +267,7 @@ export const UpdateConfigVecinoSchema = ConfigVecinoSchema.partial().omit({
   cliente: true,
   idVecino: true,
   grupo: true,
+  controles: true,
 });
 export type IUpdateConfigVecino = z.infer<typeof UpdateConfigVecinoSchema>;
 

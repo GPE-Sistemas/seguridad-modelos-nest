@@ -39,6 +39,7 @@ export const ConfigUsuarioSchema = z.object({
       resumenUsuarios: z.boolean().optional(),
       resumenAlertas: z.boolean().optional(),
       resumenSirenas: z.boolean().optional(),
+      resumenControles: z.boolean().optional(),
       resumenTelemedicina: z.boolean().optional(),
 
       // Mapa de calor
