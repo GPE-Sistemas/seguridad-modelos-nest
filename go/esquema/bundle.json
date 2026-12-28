@@ -2536,6 +2536,9 @@
       "resumenSirenas": {
        "type": "boolean"
       },
+      "resumenControles": {
+       "type": "boolean"
+      },
       "resumenTelemedicina": {
        "type": "boolean"
       },
@@ -2715,6 +2718,16 @@
       "foreignField": "_id",
       "justOne": true
      }
+    },
+    "controles": {
+     "x-populate": {
+      "ref": "ControlSchema",
+      "localField": "_id",
+      "foreignField": "idConfigVecino",
+      "justOne": false
+     },
+     "type": "array",
+     "items": {}
     }
    },
    "additionalProperties": false,
@@ -2916,6 +2929,10 @@
     },
     "baneado": {
      "type": "boolean"
+    },
+    "fechaVinculacion": {
+     "x-bson": "date",
+     "type": "string"
     },
     "cliente": {
      "x-populate": {
@@ -3559,6 +3576,9 @@
     },
     "baneado": {
      "type": "boolean"
+    },
+    "fechaVinculacion": {
+     "type": "string"
     }
    },
    "required": [
@@ -11988,6 +12008,20 @@
    ],
    "additionalProperties": false
   },
+  "ResumenControlesVinculadosSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/ResumenControlesVinculadosSchema",
+   "type": "object",
+   "properties": {
+    "cantidad": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "cantidad"
+   ],
+   "additionalProperties": false
+  },
   "ResumenEventoSirenaPorFechaSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/ResumenEventoSirenaPorFechaSchema",
@@ -14350,6 +14384,9 @@
     },
     "baneado": {
      "type": "boolean"
+    },
+    "fechaVinculacion": {
+     "type": "string"
     }
    },
    "additionalProperties": false

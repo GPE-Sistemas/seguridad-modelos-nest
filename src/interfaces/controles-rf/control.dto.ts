@@ -11,6 +11,7 @@ export const CrearControlSchema = z.object({
   idVecino: z.string().optional(),
   idConfigVecino: z.string().optional(),
   baneado: z.boolean().optional(),
+  fechaVinculacion: z.string().optional(),
 });
 export type ICrearControl = z.infer<typeof CrearControlSchema>;
 
@@ -25,6 +26,7 @@ export const UpdateControlSchema = z.object({
   idVecino: z.string().optional(),
   idConfigVecino: z.string().optional(),
   baneado: z.boolean().optional(),
+  fechaVinculacion: z.string().optional(),
 });
 export type IUpdateControl = z.infer<typeof UpdateControlSchema>;
 
@@ -34,4 +36,11 @@ export const ResumenControlesPorClienteSchema = z.object({
 });
 export type IResumenControlesPorCliente = z.infer<
   typeof ResumenControlesPorClienteSchema
+>;
+
+export const ResumenControlesVinculadosSchema = z.object({
+  cantidad: z.number(),
+});
+export type IResumenControlesVinculados = z.infer<
+  typeof ResumenControlesVinculadosSchema
 >;
