@@ -49,6 +49,7 @@ export type RechazoAltaFabrica = z.infer<typeof RechazoAltaFabricaSchema>;
 export const TipoEventoFabricaSchema = z.enum([
   'sesion',
   'descarga',
+  'reserva',
   'token_rechazado',
   'ip_rechazada',
   'estacion_creada',
@@ -103,6 +104,10 @@ export type IArchivoFirmwareFabrica = z.infer<
 >;
 
 export const AltaPendienteFabricaSchema = z.object({
+  /** La orden del informe rechazado, que puede no ser la del equipo. Por ésta se cuentan los pendientes. */
+  idOrden: z
+    .string()
+    .meta({ 'x-bson': 'objectId', 'x-ref': 'OrdenFabricacionSchema' }),
   motivo: RechazoAltaFabricaSchema,
   /** Primera vez que se rechazó */
   desde: z.string().meta({ 'x-bson': 'date' }),
@@ -424,7 +429,11 @@ export const EquipoFabricaSchema = z
     /** chipId de la plataforma. Único. */
     mac: z.string().optional().meta({ 'x-setter': 'lowercase' }),
     estado: EstadoEquipoFabricaSchema.optional(),
-    /** La orden del alta o, si no tiene, la de su última reserva o informe */
+    /**
+     * La orden cuyo cupo ocupa: la del alta o la de la reserva vigente. Mientras tenga una de las dos, un informe de
+     * otra orden no la cambia, y tampoco cambia `estado`: queda en `informesfabrica` y, si es un PASS rechazado, en
+     * `altaPendiente`. Sin ninguna, es la del último informe.
+     */
     idOrden: z
       .string()
       .optional()
@@ -497,7 +506,11 @@ export interface IEquipoFabrica {
   /** chipId de la plataforma. Único. */
   mac?: string;
   estado?: EstadoEquipoFabrica;
-  /** La orden del alta o, si no tiene, la de su última reserva o informe */
+  /**
+   * La orden cuyo cupo ocupa: la del alta o la de la reserva vigente. Mientras tenga una de las dos, un informe de
+   * otra orden no la cambia, y tampoco cambia `estado`: queda en `informesfabrica` y, si es un PASS rechazado, en
+   * `altaPendiente`. Sin ninguna, es la del último informe.
+   */
   idOrden?: string;
   idFabricante?: string;
   idReserva?: string;

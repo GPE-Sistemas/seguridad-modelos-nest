@@ -806,6 +806,11 @@
    "$id": "#/$defs/AltaPendienteFabricaSchema",
    "type": "object",
    "properties": {
+    "idOrden": {
+     "type": "string",
+     "x-bson": "objectId",
+     "x-ref": "OrdenFabricacionSchema"
+    },
     "motivo": {
      "$ref": "#/$defs/RechazoAltaFabricaSchema"
     },
@@ -819,6 +824,7 @@
     }
    },
    "required": [
+    "idOrden",
     "motivo",
     "desde",
     "ultimoIntento"
@@ -13833,6 +13839,7 @@
    "enum": [
     "sesion",
     "descarga",
+    "reserva",
     "token_rechazado",
     "ip_rechazada",
     "estacion_creada",

@@ -15,6 +15,9 @@ export interface IReservarEquipoFabrica {
   idOrden: string;
   idFabricante: string;
   mac: string;
+  /** Para el evento `reserva`, que se guarda en la misma transacción */
+  idEstacion: string;
+  ip?: string;
   /** Cuánto dura la reserva */
   duracionS: number;
 }
