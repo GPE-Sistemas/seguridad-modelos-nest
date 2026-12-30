@@ -15,6 +15,13 @@ import { HwSirena } from './firmware-sirena.model';
 export const ModeloSirenaSchema = z.enum(['NAC', 'Avatis', 'Alarcom']);
 export type ModeloSirena = z.infer<typeof ModeloSirenaSchema>;
 
+export const FabricacionSirenaSchema = z.object({
+  idOrden: z.string().meta({ 'x-bson': 'objectId' }),
+  numeroOrden: z.string(),
+  fecha: z.string().meta({ 'x-bson': 'date' }),
+});
+export type IFabricacionSirena = z.infer<typeof FabricacionSirenaSchema>;
+
 export const SirenaSchema = z
   .object({
     _id: z.string().optional().meta({ 'x-bson': 'objectId' }),
@@ -148,6 +155,9 @@ export const SirenaSchema = z
 
     /** Chip que informa el AUTH (NAC32 nuevo: 'esp32s3') */
     chip: z.string().optional(),
+
+    /** Orden de fabricación con la que se dio de alta. Sin dato: no la dio de alta la fábrica. */
+    fabricacion: FabricacionSirenaSchema.optional(),
 
     // Virtuals
     cliente: z
@@ -317,6 +327,9 @@ export interface ISirena {
   hw?: HwSirena;
   /** Chip que informa el AUTH (NAC32 nuevo: 'esp32s3') */
   chip?: string;
+
+  /** Orden de fabricación con la que se dio de alta. Sin dato: no la dio de alta la fábrica. */
+  fabricacion?: IFabricacionSirena;
 
   // Virtuals
   cliente?: ICliente;

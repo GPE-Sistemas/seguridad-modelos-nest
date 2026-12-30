@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { CoordenadasSchema } from '../../auxiliares/coordenadas';
 import { ConfigSirenaSchema } from './config';
-import { ModeloSirenaSchema } from './sirena.model';
+import { FabricacionSirenaSchema, ModeloSirenaSchema } from './sirena.model';
 import { HwSirenaSchema } from './firmware-sirena.model';
 
 export const CrearSirenaSchema = z.object({
@@ -60,6 +60,9 @@ export const CrearSirenaSchema = z.object({
    * NAC - Avatis - Alarcom - ETC
    */
   modeloSirena: ModeloSirenaSchema.optional(),
+
+  /** Orden de fabricación, si la da de alta la fábrica */
+  fabricacion: FabricacionSirenaSchema.optional(),
 });
 export type ICrearSirena = z.infer<typeof CrearSirenaSchema>;
 
