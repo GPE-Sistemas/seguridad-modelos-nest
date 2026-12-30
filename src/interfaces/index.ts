@@ -33,6 +33,7 @@ export * from './entidad-externa-historico';
 export * from './envio-notificacion';
 export * from './estado-reclamo';
 export * from './eventos';
+export * from './fabrica';
 export * from './grupo';
 export * from './lista-difusion';
 export * from './localidades';

@@ -801,6 +801,30 @@
    "additionalProperties": false,
    "x-collection": "alertaubicacions"
   },
+  "AltaPendienteFabricaSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/AltaPendienteFabricaSchema",
+   "type": "object",
+   "properties": {
+    "motivo": {
+     "$ref": "#/$defs/RechazoAltaFabricaSchema"
+    },
+    "desde": {
+     "type": "string",
+     "x-bson": "date"
+    },
+    "ultimoIntento": {
+     "type": "string",
+     "x-bson": "date"
+    }
+   },
+   "required": [
+    "motivo",
+    "desde",
+    "ultimoIntento"
+   ],
+   "additionalProperties": false
+  },
   "ApiKeySchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/ApiKeySchema",
@@ -838,6 +862,44 @@
    },
    "additionalProperties": false,
    "x-collection": "apikeys"
+  },
+  "ArchivoFirmwareFabricaSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/ArchivoFirmwareFabricaSchema",
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "nombre": {
+     "type": "string"
+    },
+    "tipo": {
+     "$ref": "#/$defs/TipoArchivoFabricaSchema"
+    },
+    "direccion": {
+     "type": "number"
+    },
+    "bytes": {
+     "type": "number"
+    },
+    "sha256": {
+     "type": "string"
+    },
+    "url": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "nombre",
+    "tipo",
+    "direccion",
+    "bytes",
+    "sha256",
+    "url"
+   ],
+   "additionalProperties": false
   },
   "ArchivoVecinoSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -935,6 +997,36 @@
    },
    "additionalProperties": false,
    "x-collection": "auditorias"
+  },
+  "AvanceOrdenFabricacionSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/AvanceOrdenFabricacionSchema",
+   "type": "object",
+   "properties": {
+    "altas": {
+     "type": "number"
+    },
+    "reservas": {
+     "type": "number"
+    },
+    "cupoLibre": {
+     "type": "number"
+    },
+    "fallados": {
+     "type": "number"
+    },
+    "pendientes": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "altas",
+    "reservas",
+    "cupoLibre",
+    "fallados",
+    "pendientes"
+   ],
+   "additionalProperties": false
   },
   "BaneoVecinoSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3604,6 +3696,70 @@
    ],
    "additionalProperties": false
   },
+  "CrearEquipoFabricaSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/CrearEquipoFabricaSchema",
+   "type": "object",
+   "properties": {
+    "mac": {
+     "x-setter": "lowercase",
+     "type": "string"
+    },
+    "estado": {
+     "$ref": "#/$defs/EstadoEquipoFabricaSchema"
+    },
+    "idOrden": {
+     "x-bson": "objectId",
+     "x-ref": "OrdenFabricacionSchema",
+     "type": "string"
+    },
+    "idFabricante": {
+     "x-bson": "objectId",
+     "x-ref": "FabricanteSchema",
+     "type": "string"
+    },
+    "idReserva": {
+     "type": "string"
+    },
+    "venceReserva": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "fechaAlta": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "idSirena": {
+     "x-bson": "objectId",
+     "x-ref": "SirenaSchema",
+     "type": "string"
+    },
+    "firmware": {
+     "type": "string"
+    },
+    "altaPendiente": {
+     "$ref": "#/$defs/AltaPendienteFabricaSchema"
+    },
+    "ultimoResultado": {
+     "$ref": "#/$defs/ResultadoFabricaSchema"
+    },
+    "ultimaEtapa": {
+     "$ref": "#/$defs/EtapaFallaFabricaSchema"
+    },
+    "ultimoMotivo": {
+     "type": "string"
+    },
+    "fechaUltimoInforme": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "fechaCreacion": {
+     "x-bson": "date",
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
   "CrearErrorClienteSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/CrearErrorClienteSchema",
@@ -3628,6 +3784,52 @@
    "required": [
     "error"
    ],
+   "additionalProperties": false
+  },
+  "CrearEstacionFabricaSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/CrearEstacionFabricaSchema",
+   "type": "object",
+   "properties": {
+    "nombre": {
+     "type": "string"
+    },
+    "idFabricante": {
+     "x-bson": "objectId",
+     "x-ref": "FabricanteSchema",
+     "type": "string"
+    },
+    "hashToken": {
+     "type": "string"
+    },
+    "vencimiento": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "fechaRevocacion": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "fechaUltimaSesion": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "ipUltimaSesion": {
+     "type": "string"
+    },
+    "programaUltimaSesion": {
+     "type": "string"
+    },
+    "idUsuario": {
+     "x-bson": "objectId",
+     "x-ref": "UsuarioSchema",
+     "type": "string"
+    },
+    "fechaCreacion": {
+     "x-bson": "date",
+     "type": "string"
+    }
+   },
    "additionalProperties": false
   },
   "CrearEstadoSirenaSchema": {
@@ -3663,6 +3865,57 @@
    "required": [
     "chipId"
    ],
+   "additionalProperties": false
+  },
+  "CrearEventoFabricaSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/CrearEventoFabricaSchema",
+   "type": "object",
+   "properties": {
+    "tipo": {
+     "$ref": "#/$defs/TipoEventoFabricaSchema"
+    },
+    "idFabricante": {
+     "x-bson": "objectId",
+     "x-ref": "FabricanteSchema",
+     "type": "string"
+    },
+    "idEstacion": {
+     "x-bson": "objectId",
+     "x-ref": "EstacionFabricaSchema",
+     "type": "string"
+    },
+    "idOrden": {
+     "x-bson": "objectId",
+     "x-ref": "OrdenFabricacionSchema",
+     "type": "string"
+    },
+    "mac": {
+     "x-setter": "lowercase",
+     "type": "string"
+    },
+    "idUsuario": {
+     "x-bson": "objectId",
+     "x-ref": "UsuarioSchema",
+     "type": "string"
+    },
+    "ip": {
+     "type": "string"
+    },
+    "programa": {
+     "type": "string"
+    },
+    "idArchivo": {
+     "type": "string"
+    },
+    "detalle": {
+     "type": "string"
+    },
+    "fechaCreacion": {
+     "x-bson": "date",
+     "type": "string"
+    }
+   },
    "additionalProperties": false
   },
   "CrearEventoSchema": {
@@ -3801,6 +4054,24 @@
    ],
    "additionalProperties": false
   },
+  "CrearFabricanteSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/CrearFabricanteSchema",
+   "type": "object",
+   "properties": {
+    "nombre": {
+     "type": "string"
+    },
+    "activo": {
+     "type": "boolean"
+    },
+    "fechaCreacion": {
+     "x-bson": "date",
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
   "CrearFirmwareClienteSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/CrearFirmwareClienteSchema",
@@ -3823,6 +4094,44 @@
     "version",
     "idCliente"
    ],
+   "additionalProperties": false
+  },
+  "CrearFirmwareFabricaSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/CrearFirmwareFabricaSchema",
+   "type": "object",
+   "properties": {
+    "tipo": {
+     "$ref": "#/$defs/TipoFirmwareFabricaSchema"
+    },
+    "version": {
+     "type": "string"
+    },
+    "versionSegura": {
+     "type": "number"
+    },
+    "hardware": {
+     "type": "string"
+    },
+    "completo": {
+     "type": "boolean"
+    },
+    "archivos": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ArchivoFirmwareFabricaSchema"
+     }
+    },
+    "idUsuario": {
+     "x-bson": "objectId",
+     "x-ref": "UsuarioSchema",
+     "type": "string"
+    },
+    "fechaCreacion": {
+     "x-bson": "date",
+     "type": "string"
+    }
+   },
    "additionalProperties": false
   },
   "CrearFirmwareSirenaSchema": {
@@ -3867,6 +4176,77 @@
    ],
    "additionalProperties": false
   },
+  "CrearInformeFabricaSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/CrearInformeFabricaSchema",
+   "type": "object",
+   "properties": {
+    "mac": {
+     "x-setter": "lowercase",
+     "type": "string"
+    },
+    "idOrden": {
+     "x-bson": "objectId",
+     "x-ref": "OrdenFabricacionSchema",
+     "type": "string"
+    },
+    "idFabricante": {
+     "x-bson": "objectId",
+     "x-ref": "FabricanteSchema",
+     "type": "string"
+    },
+    "idEstacion": {
+     "x-bson": "objectId",
+     "x-ref": "EstacionFabricaSchema",
+     "type": "string"
+    },
+    "ip": {
+     "type": "string"
+    },
+    "resultado": {
+     "$ref": "#/$defs/ResultadoFabricaSchema"
+    },
+    "etapa": {
+     "$ref": "#/$defs/EtapaFallaFabricaSchema"
+    },
+    "motivo": {
+     "type": "string"
+    },
+    "firmware": {
+     "type": "string"
+    },
+    "resumenTest": {
+     "type": "string"
+    },
+    "chequeoSeguridad": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "fecha": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "huella": {
+     "type": "string"
+    },
+    "rechazo": {
+     "$ref": "#/$defs/RechazoAltaFabricaSchema"
+    },
+    "archivoLog": {
+     "type": "string"
+    },
+    "bytesLog": {
+     "type": "number"
+    },
+    "fechaCreacion": {
+     "x-bson": "date",
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
   "CrearLogSirenaSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/CrearLogSirenaSchema",
@@ -3905,6 +4285,72 @@
    "required": [
     "texto"
    ],
+   "additionalProperties": false
+  },
+  "CrearOrdenFabricacionSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/CrearOrdenFabricacionSchema",
+   "type": "object",
+   "properties": {
+    "numero": {
+     "type": "string"
+    },
+    "idFabricante": {
+     "x-bson": "objectId",
+     "x-ref": "FabricanteSchema",
+     "type": "string"
+    },
+    "estado": {
+     "$ref": "#/$defs/EstadoOrdenFabricacionSchema"
+    },
+    "hardware": {
+     "type": "string"
+    },
+    "hw": {
+     "$ref": "#/$defs/HwSirenaSchema"
+    },
+    "cantidad": {
+     "type": "number"
+    },
+    "extras": {
+     "type": "number"
+    },
+    "autorizacionesExtras": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ExtraOrdenFabricacionSchema"
+     }
+    },
+    "aceptaAvisos": {
+     "type": "boolean"
+    },
+    "idFirmware": {
+     "x-bson": "objectId",
+     "x-ref": "FirmwareFabricaSchema",
+     "type": "string"
+    },
+    "idFactoryTest": {
+     "x-bson": "objectId",
+     "x-ref": "FirmwareFabricaSchema",
+     "type": "string"
+    },
+    "revision": {
+     "type": "number"
+    },
+    "fechaCierre": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "idUsuario": {
+     "x-bson": "objectId",
+     "x-ref": "UsuarioSchema",
+     "type": "string"
+    },
+    "fechaCreacion": {
+     "x-bson": "date",
+     "type": "string"
+    }
+   },
    "additionalProperties": false
   },
   "CrearSimSchema": {
@@ -4098,6 +4544,9 @@
     },
     "modeloSirena": {
      "$ref": "#/$defs/ModeloSirenaSchema"
+    },
+    "fabricacion": {
+     "$ref": "#/$defs/FabricacionSirenaSchema"
     }
    },
    "additionalProperties": false
@@ -8245,6 +8694,99 @@
    "additionalProperties": false,
    "x-collection": "envionotificacions"
   },
+  "EquipoFabricaSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/EquipoFabricaSchema",
+   "type": "object",
+   "properties": {
+    "_id": {
+     "x-bson": "objectId",
+     "type": "string"
+    },
+    "mac": {
+     "x-setter": "lowercase",
+     "type": "string"
+    },
+    "estado": {
+     "$ref": "#/$defs/EstadoEquipoFabricaSchema"
+    },
+    "idOrden": {
+     "x-bson": "objectId",
+     "x-ref": "OrdenFabricacionSchema",
+     "type": "string"
+    },
+    "idFabricante": {
+     "x-bson": "objectId",
+     "x-ref": "FabricanteSchema",
+     "type": "string"
+    },
+    "idReserva": {
+     "type": "string"
+    },
+    "venceReserva": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "fechaAlta": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "idSirena": {
+     "x-bson": "objectId",
+     "x-ref": "SirenaSchema",
+     "type": "string"
+    },
+    "firmware": {
+     "type": "string"
+    },
+    "altaPendiente": {
+     "$ref": "#/$defs/AltaPendienteFabricaSchema"
+    },
+    "ultimoResultado": {
+     "$ref": "#/$defs/ResultadoFabricaSchema"
+    },
+    "ultimaEtapa": {
+     "$ref": "#/$defs/EtapaFallaFabricaSchema"
+    },
+    "ultimoMotivo": {
+     "type": "string"
+    },
+    "fechaUltimoInforme": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "fechaCreacion": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "orden": {
+     "x-populate": {
+      "ref": "OrdenFabricacionSchema",
+      "localField": "idOrden",
+      "foreignField": "_id",
+      "justOne": true
+     }
+    },
+    "fabricante": {
+     "x-populate": {
+      "ref": "FabricanteSchema",
+      "localField": "idFabricante",
+      "foreignField": "_id",
+      "justOne": true
+     }
+    },
+    "sirena": {
+     "x-populate": {
+      "ref": "SirenaSchema",
+      "localField": "idSirena",
+      "foreignField": "_id",
+      "justOne": true
+     }
+    }
+   },
+   "additionalProperties": false,
+   "x-collection": "equiposfabrica"
+  },
   "ErrorCategoriaEnUsoSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/ErrorCategoriaEnUsoSchema",
@@ -8296,6 +8838,65 @@
    ],
    "additionalProperties": false,
    "x-collection": "errorclientes"
+  },
+  "EstacionFabricaSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/EstacionFabricaSchema",
+   "type": "object",
+   "properties": {
+    "_id": {
+     "x-bson": "objectId",
+     "type": "string"
+    },
+    "nombre": {
+     "type": "string"
+    },
+    "idFabricante": {
+     "x-bson": "objectId",
+     "x-ref": "FabricanteSchema",
+     "type": "string"
+    },
+    "hashToken": {
+     "type": "string"
+    },
+    "vencimiento": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "fechaRevocacion": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "fechaUltimaSesion": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "ipUltimaSesion": {
+     "type": "string"
+    },
+    "programaUltimaSesion": {
+     "type": "string"
+    },
+    "idUsuario": {
+     "x-bson": "objectId",
+     "x-ref": "UsuarioSchema",
+     "type": "string"
+    },
+    "fechaCreacion": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "fabricante": {
+     "x-populate": {
+      "ref": "FabricanteSchema",
+      "localField": "idFabricante",
+      "foreignField": "_id",
+      "justOne": true
+     }
+    }
+   },
+   "additionalProperties": false,
+   "x-collection": "estacionesfabrica"
   },
   "EstacionamientoSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -8441,6 +9042,26 @@
     "exitoso",
     "error",
     "error_maximo_reintentos"
+   ]
+  },
+  "EstadoEquipoFabricaSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/EstadoEquipoFabricaSchema",
+   "type": "string",
+   "enum": [
+    "reservado",
+    "fabricado",
+    "fallado",
+    "pendiente"
+   ]
+  },
+  "EstadoOrdenFabricacionSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/EstadoOrdenFabricacionSchema",
+   "type": "string",
+   "enum": [
+    "abierta",
+    "cerrada"
    ]
   },
   "EstadoReclamoEnumSchema": {
@@ -8596,6 +9217,17 @@
     "Móvil En Destino"
    ]
   },
+  "EtapaFallaFabricaSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/EtapaFallaFabricaSchema",
+   "type": "string",
+   "enum": [
+    "lectura",
+    "factory_test",
+    "firmware_seguro",
+    "primer_arranque"
+   ]
+  },
   "EventoExternoSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/EventoExternoSchema",
@@ -8690,6 +9322,78 @@
    },
    "additionalProperties": false,
    "x-collection": "eventoexternos"
+  },
+  "EventoFabricaSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/EventoFabricaSchema",
+   "type": "object",
+   "properties": {
+    "_id": {
+     "x-bson": "objectId",
+     "type": "string"
+    },
+    "tipo": {
+     "$ref": "#/$defs/TipoEventoFabricaSchema"
+    },
+    "idFabricante": {
+     "x-bson": "objectId",
+     "x-ref": "FabricanteSchema",
+     "type": "string"
+    },
+    "idEstacion": {
+     "x-bson": "objectId",
+     "x-ref": "EstacionFabricaSchema",
+     "type": "string"
+    },
+    "idOrden": {
+     "x-bson": "objectId",
+     "x-ref": "OrdenFabricacionSchema",
+     "type": "string"
+    },
+    "mac": {
+     "x-setter": "lowercase",
+     "type": "string"
+    },
+    "idUsuario": {
+     "x-bson": "objectId",
+     "x-ref": "UsuarioSchema",
+     "type": "string"
+    },
+    "ip": {
+     "type": "string"
+    },
+    "programa": {
+     "type": "string"
+    },
+    "idArchivo": {
+     "type": "string"
+    },
+    "detalle": {
+     "type": "string"
+    },
+    "fechaCreacion": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "usuario": {
+     "x-populate": {
+      "ref": "UsuarioSchema",
+      "localField": "idUsuario",
+      "foreignField": "_id",
+      "justOne": true
+     }
+    },
+    "estacion": {
+     "x-populate": {
+      "ref": "EstacionFabricaSchema",
+      "localField": "idEstacion",
+      "foreignField": "_id",
+      "justOne": true
+     }
+    }
+   },
+   "additionalProperties": false,
+   "x-collection": "eventosfabrica"
   },
   "EventoSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -8929,6 +9633,81 @@
    "additionalProperties": false,
    "x-collection": "eventosirenas"
   },
+  "ExtraOrdenFabricacionSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/ExtraOrdenFabricacionSchema",
+   "type": "object",
+   "properties": {
+    "cantidad": {
+     "type": "number"
+    },
+    "motivo": {
+     "type": "string"
+    },
+    "idUsuario": {
+     "type": "string",
+     "x-bson": "objectId"
+    },
+    "fecha": {
+     "type": "string",
+     "x-bson": "date"
+    }
+   },
+   "required": [
+    "cantidad",
+    "motivo",
+    "idUsuario",
+    "fecha"
+   ],
+   "additionalProperties": false
+  },
+  "FabricacionSirenaSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/FabricacionSirenaSchema",
+   "type": "object",
+   "properties": {
+    "idOrden": {
+     "type": "string",
+     "x-bson": "objectId"
+    },
+    "numeroOrden": {
+     "type": "string"
+    },
+    "fecha": {
+     "type": "string",
+     "x-bson": "date"
+    }
+   },
+   "required": [
+    "idOrden",
+    "numeroOrden",
+    "fecha"
+   ],
+   "additionalProperties": false
+  },
+  "FabricanteSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/FabricanteSchema",
+   "type": "object",
+   "properties": {
+    "_id": {
+     "x-bson": "objectId",
+     "type": "string"
+    },
+    "nombre": {
+     "type": "string"
+    },
+    "activo": {
+     "type": "boolean"
+    },
+    "fechaCreacion": {
+     "x-bson": "date",
+     "type": "string"
+    }
+   },
+   "additionalProperties": false,
+   "x-collection": "fabricantes"
+  },
   "FirmwareClienteSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/FirmwareClienteSchema",
@@ -8963,6 +9742,49 @@
    },
    "additionalProperties": false,
    "x-collection": "firmwareclientes"
+  },
+  "FirmwareFabricaSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/FirmwareFabricaSchema",
+   "type": "object",
+   "properties": {
+    "_id": {
+     "x-bson": "objectId",
+     "type": "string"
+    },
+    "tipo": {
+     "$ref": "#/$defs/TipoFirmwareFabricaSchema"
+    },
+    "version": {
+     "type": "string"
+    },
+    "versionSegura": {
+     "type": "number"
+    },
+    "hardware": {
+     "type": "string"
+    },
+    "completo": {
+     "type": "boolean"
+    },
+    "archivos": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ArchivoFirmwareFabricaSchema"
+     }
+    },
+    "idUsuario": {
+     "x-bson": "objectId",
+     "x-ref": "UsuarioSchema",
+     "type": "string"
+    },
+    "fechaCreacion": {
+     "x-bson": "date",
+     "type": "string"
+    }
+   },
+   "additionalProperties": false,
+   "x-collection": "firmwaresfabrica"
   },
   "FirmwareSirenaSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -9223,6 +10045,98 @@
     }
    },
    "additionalProperties": false
+  },
+  "InformeFabricaSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/InformeFabricaSchema",
+   "type": "object",
+   "properties": {
+    "_id": {
+     "x-bson": "objectId",
+     "type": "string"
+    },
+    "mac": {
+     "x-setter": "lowercase",
+     "type": "string"
+    },
+    "idOrden": {
+     "x-bson": "objectId",
+     "x-ref": "OrdenFabricacionSchema",
+     "type": "string"
+    },
+    "idFabricante": {
+     "x-bson": "objectId",
+     "x-ref": "FabricanteSchema",
+     "type": "string"
+    },
+    "idEstacion": {
+     "x-bson": "objectId",
+     "x-ref": "EstacionFabricaSchema",
+     "type": "string"
+    },
+    "ip": {
+     "type": "string"
+    },
+    "resultado": {
+     "$ref": "#/$defs/ResultadoFabricaSchema"
+    },
+    "etapa": {
+     "$ref": "#/$defs/EtapaFallaFabricaSchema"
+    },
+    "motivo": {
+     "type": "string"
+    },
+    "firmware": {
+     "type": "string"
+    },
+    "resumenTest": {
+     "type": "string"
+    },
+    "chequeoSeguridad": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "fecha": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "huella": {
+     "type": "string"
+    },
+    "rechazo": {
+     "$ref": "#/$defs/RechazoAltaFabricaSchema"
+    },
+    "archivoLog": {
+     "type": "string"
+    },
+    "bytesLog": {
+     "type": "number"
+    },
+    "fechaCreacion": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "orden": {
+     "x-populate": {
+      "ref": "OrdenFabricacionSchema",
+      "localField": "idOrden",
+      "foreignField": "_id",
+      "justOne": true
+     }
+    },
+    "estacion": {
+     "x-populate": {
+      "ref": "EstacionFabricaSchema",
+      "localField": "idEstacion",
+      "foreignField": "_id",
+      "justOne": true
+     }
+    }
+   },
+   "additionalProperties": false,
+   "x-collection": "informesfabrica"
   },
   "InfraccionSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -10695,6 +11609,105 @@
    "additionalProperties": false,
    "x-collection": "operadors"
   },
+  "OrdenFabricacionSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/OrdenFabricacionSchema",
+   "type": "object",
+   "properties": {
+    "_id": {
+     "x-bson": "objectId",
+     "type": "string"
+    },
+    "numero": {
+     "type": "string"
+    },
+    "idFabricante": {
+     "x-bson": "objectId",
+     "x-ref": "FabricanteSchema",
+     "type": "string"
+    },
+    "estado": {
+     "$ref": "#/$defs/EstadoOrdenFabricacionSchema"
+    },
+    "hardware": {
+     "type": "string"
+    },
+    "hw": {
+     "$ref": "#/$defs/HwSirenaSchema"
+    },
+    "cantidad": {
+     "type": "number"
+    },
+    "extras": {
+     "type": "number"
+    },
+    "autorizacionesExtras": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ExtraOrdenFabricacionSchema"
+     }
+    },
+    "aceptaAvisos": {
+     "type": "boolean"
+    },
+    "idFirmware": {
+     "x-bson": "objectId",
+     "x-ref": "FirmwareFabricaSchema",
+     "type": "string"
+    },
+    "idFactoryTest": {
+     "x-bson": "objectId",
+     "x-ref": "FirmwareFabricaSchema",
+     "type": "string"
+    },
+    "revision": {
+     "type": "number"
+    },
+    "fechaCierre": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "idUsuario": {
+     "x-bson": "objectId",
+     "x-ref": "UsuarioSchema",
+     "type": "string"
+    },
+    "fechaCreacion": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "avance": {
+     "x-computed": true,
+     "$ref": "#/$defs/AvanceOrdenFabricacionSchema"
+    },
+    "fabricante": {
+     "x-populate": {
+      "ref": "FabricanteSchema",
+      "localField": "idFabricante",
+      "foreignField": "_id",
+      "justOne": true
+     }
+    },
+    "firmware": {
+     "x-populate": {
+      "ref": "FirmwareFabricaSchema",
+      "localField": "idFirmware",
+      "foreignField": "_id",
+      "justOne": true
+     }
+    },
+    "factoryTest": {
+     "x-populate": {
+      "ref": "FirmwareFabricaSchema",
+      "localField": "idFactoryTest",
+      "foreignField": "_id",
+      "justOne": true
+     }
+    }
+   },
+   "additionalProperties": false,
+   "x-collection": "ordenesfabricacion"
+  },
   "OrigenAlertaSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/OrigenAlertaSchema",
@@ -11473,6 +12486,17 @@
    },
    "additionalProperties": false
   },
+  "RechazoAltaFabricaSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/RechazoAltaFabricaSchema",
+   "type": "string",
+   "enum": [
+    "orden_sin_cupo",
+    "orden_cerrada",
+    "mac_registrada",
+    "mac_en_otra_orden"
+   ]
+  },
   "ReclamoSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/ReclamoSchema",
@@ -11770,6 +12794,15 @@
    },
    "additionalProperties": false,
    "x-collection": "registros"
+  },
+  "ResultadoFabricaSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/ResultadoFabricaSchema",
+   "type": "string",
+   "enum": [
+    "PASS",
+    "FAIL"
+   ]
   },
   "ResultadoReasignacionSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -12598,6 +13631,9 @@
     "chip": {
      "type": "string"
     },
+    "fabricacion": {
+     "$ref": "#/$defs/FabricacionSirenaSchema"
+    },
     "cliente": {
      "x-populate": {
       "ref": "ClienteSchema",
@@ -12666,6 +13702,17 @@
     }
    },
    "additionalProperties": false
+  },
+  "TipoArchivoFabricaSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/TipoArchivoFabricaSchema",
+   "type": "string",
+   "enum": [
+    "bootloader",
+    "tabla_particiones",
+    "app",
+    "factory_test"
+   ]
   },
   "TipoBloquePlantillaSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -12779,6 +13826,25 @@
     "CONFIGURAR_VOLUMEN"
    ]
   },
+  "TipoEventoFabricaSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/TipoEventoFabricaSchema",
+   "type": "string",
+   "enum": [
+    "sesion",
+    "descarga",
+    "token_rechazado",
+    "ip_rechazada",
+    "estacion_creada",
+    "estacion_revocada",
+    "orden_creada",
+    "orden_cerrada",
+    "extras_autorizados",
+    "firmware_subido",
+    "alta_manual",
+    "pin_consultado"
+   ]
+  },
   "TipoEventoMensajeSirenaSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/TipoEventoMensajeSirenaSchema",
@@ -12842,6 +13908,15 @@
     "ENCENDER_BALIZA_CONTROL",
     "ENCENDER_SONIDO_CONTROL",
     "ENCENDER_PANICO_CONTROL"
+   ]
+  },
+  "TipoFirmwareFabricaSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/TipoFirmwareFabricaSchema",
+   "type": "string",
+   "enum": [
+    "produccion",
+    "factory_test"
    ]
   },
   "TipoOperacionSoflexSchema": {
@@ -14695,6 +15770,104 @@
    },
    "additionalProperties": false
   },
+  "UpdateEquipoFabricaSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/UpdateEquipoFabricaSchema",
+   "type": "object",
+   "properties": {
+    "estado": {
+     "$ref": "#/$defs/EstadoEquipoFabricaSchema"
+    },
+    "idOrden": {
+     "x-bson": "objectId",
+     "x-ref": "OrdenFabricacionSchema",
+     "type": "string"
+    },
+    "idFabricante": {
+     "x-bson": "objectId",
+     "x-ref": "FabricanteSchema",
+     "type": "string"
+    },
+    "idReserva": {
+     "type": "string"
+    },
+    "venceReserva": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "fechaAlta": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "idSirena": {
+     "x-bson": "objectId",
+     "x-ref": "SirenaSchema",
+     "type": "string"
+    },
+    "firmware": {
+     "type": "string"
+    },
+    "altaPendiente": {
+     "$ref": "#/$defs/AltaPendienteFabricaSchema"
+    },
+    "ultimoResultado": {
+     "$ref": "#/$defs/ResultadoFabricaSchema"
+    },
+    "ultimaEtapa": {
+     "$ref": "#/$defs/EtapaFallaFabricaSchema"
+    },
+    "ultimoMotivo": {
+     "type": "string"
+    },
+    "fechaUltimoInforme": {
+     "x-bson": "date",
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "UpdateEstacionFabricaSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/UpdateEstacionFabricaSchema",
+   "type": "object",
+   "properties": {
+    "nombre": {
+     "type": "string"
+    },
+    "idFabricante": {
+     "x-bson": "objectId",
+     "x-ref": "FabricanteSchema",
+     "type": "string"
+    },
+    "hashToken": {
+     "type": "string"
+    },
+    "vencimiento": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "fechaRevocacion": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "fechaUltimaSesion": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "ipUltimaSesion": {
+     "type": "string"
+    },
+    "programaUltimaSesion": {
+     "type": "string"
+    },
+    "idUsuario": {
+     "x-bson": "objectId",
+     "x-ref": "UsuarioSchema",
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
   "UpdateEstacionamientoSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/UpdateEstacionamientoSchema",
@@ -14992,6 +16165,54 @@
     },
     "tiempoAcumuladoApagado": {
      "type": "number"
+    }
+   },
+   "additionalProperties": false
+  },
+  "UpdateFabricanteSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/UpdateFabricanteSchema",
+   "type": "object",
+   "properties": {
+    "nombre": {
+     "type": "string"
+    },
+    "activo": {
+     "type": "boolean"
+    }
+   },
+   "additionalProperties": false
+  },
+  "UpdateFirmwareFabricaSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/UpdateFirmwareFabricaSchema",
+   "type": "object",
+   "properties": {
+    "tipo": {
+     "$ref": "#/$defs/TipoFirmwareFabricaSchema"
+    },
+    "version": {
+     "type": "string"
+    },
+    "versionSegura": {
+     "type": "number"
+    },
+    "hardware": {
+     "type": "string"
+    },
+    "completo": {
+     "type": "boolean"
+    },
+    "archivos": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ArchivoFirmwareFabricaSchema"
+     }
+    },
+    "idUsuario": {
+     "x-bson": "objectId",
+     "x-ref": "UsuarioSchema",
+     "type": "string"
     }
    },
    "additionalProperties": false
@@ -15520,6 +16741,68 @@
      "type": "boolean"
     },
     "fechaLeido": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "UpdateOrdenFabricacionSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/UpdateOrdenFabricacionSchema",
+   "type": "object",
+   "properties": {
+    "numero": {
+     "type": "string"
+    },
+    "idFabricante": {
+     "x-bson": "objectId",
+     "x-ref": "FabricanteSchema",
+     "type": "string"
+    },
+    "estado": {
+     "$ref": "#/$defs/EstadoOrdenFabricacionSchema"
+    },
+    "hardware": {
+     "type": "string"
+    },
+    "hw": {
+     "$ref": "#/$defs/HwSirenaSchema"
+    },
+    "cantidad": {
+     "type": "number"
+    },
+    "extras": {
+     "type": "number"
+    },
+    "autorizacionesExtras": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ExtraOrdenFabricacionSchema"
+     }
+    },
+    "aceptaAvisos": {
+     "type": "boolean"
+    },
+    "idFirmware": {
+     "x-bson": "objectId",
+     "x-ref": "FirmwareFabricaSchema",
+     "type": "string"
+    },
+    "idFactoryTest": {
+     "x-bson": "objectId",
+     "x-ref": "FirmwareFabricaSchema",
+     "type": "string"
+    },
+    "revision": {
+     "type": "number"
+    },
+    "fechaCierre": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "idUsuario": {
+     "x-bson": "objectId",
+     "x-ref": "UsuarioSchema",
      "type": "string"
     }
    },
